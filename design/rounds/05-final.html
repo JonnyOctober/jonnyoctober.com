@@ -123,7 +123,7 @@ section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
 .sub{display:flex;align-items:baseline;gap:14px;font-size:1rem;font-weight:500;margin:0 0 22px}
 .sub span{color:var(--muted);font-weight:300}
 .albums{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:clamp(72px,12vh,140px)}
-.albums .tile:nth-child(2){margin-top:clamp(48px,10vh,120px)}
+.albums>:nth-child(2){margin-top:clamp(48px,10vh,120px)}
 .singles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,6vw,80px) clamp(16px,2vw,28px);align-items:start}
 .singles>:nth-child(3n+2){margin-top:clamp(56px,9vh,104px)}
 .singles>:nth-child(3n){margin-top:clamp(20px,3.6vh,40px)}
@@ -141,6 +141,13 @@ section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
 .albums .cap .yr{display:block;font-size:clamp(3.4rem,6.4vw,6.6rem);font-weight:100;line-height:.8;letter-spacing:-.055em;margin-bottom:14px}
 .albums .cap h3{font-size:clamp(1.6rem,2.6vw,2.5rem);font-weight:800;letter-spacing:-.035em}
 .tile:hover h3{color:#fff}
+.acc{display:inline-flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;margin-top:-6px;font-size:.92rem;font-weight:400;line-height:1.5;color:var(--cream)}
+.acc i{width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none;margin-top:.5em}
+.acc .ar{vertical-align:-.05em;margin-left:2px}
+.acc .t span{color:var(--muted);transition:color .4s}
+.acc .ar{color:var(--muted);transition:transform .5s var(--ease),color .4s}
+.acc:hover .t span,.acc:focus-visible .t span{color:var(--cream)}
+.acc:hover .ar,.acc:focus-visible .ar{transform:translate(3px,-3px);color:var(--gold)}
 .span{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.4vw,32px);overflow:hidden}
 .span::before{content:"";position:absolute;left:clamp(18px,2.4vw,32px);top:clamp(18px,2.4vw,32px);bottom:clamp(18px,2.4vw,32px);width:2px;background:var(--gold)}
 .span>*{padding-left:clamp(16px,2vw,28px)}
@@ -151,7 +158,7 @@ section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
 .span .mini-sun::after{content:"";position:absolute;left:40%;top:0;width:2px;height:100%;background:var(--gold)}
 
 /* videos */
-.cinema{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vh,72px) clamp(16px,2.4vw,32px)}
+.cinema{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,6vh,72px) clamp(16px,2.4vw,32px)}
 .reel:first-child{grid-column:1/-1}
 .screen{position:relative;aspect-ratio:2.39/1;background:#000;border-radius:8px;overflow:hidden}
 .screen.on{aspect-ratio:16/9}
@@ -171,6 +178,19 @@ section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
 .reel h3{font-size:clamp(1.4rem,2.4vw,2.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .reel:first-child h3{font-size:clamp(1.9rem,4.4vw,4.2rem);font-weight:800;letter-spacing:-.045em}
 .reel figcaption p{color:var(--muted)}
+.reel+.reel .play{width:clamp(44px,3.6vw,58px)}
+.reel+.reel figcaption{display:block}
+.reel+.reel h3{font-size:clamp(1.3rem,1.8vw,1.7rem)}
+.reel+.reel figcaption p{margin-top:4px;font-size:.95rem}
+/* press lines: quiet, one step below the title */
+.said{flex-basis:100%;max-width:56ch;margin:14px 0 0;padding-left:16px;border-left:2px solid var(--line-2)}
+.said p,.reel+.reel .said p{margin:0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.said cite{display:block;font-style:normal}
+.said .nw{white-space:nowrap}
+.said a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.85rem;font-weight:400;color:var(--cream);opacity:.8;transition:opacity .3s}
+.said a:hover{opacity:1}
+.said .ar{width:11px;height:11px;color:var(--muted);transition:transform .5s var(--ease),color .4s}
+.said a:hover .ar,.said a:focus-visible .ar{transform:translate(3px,-3px);color:var(--gold)}
 
 /* kids: the daytime room */
 .day{position:relative;background:var(--cream);color:var(--ink);border-radius:clamp(28px,4vw,48px);padding:clamp(40px,6vw,88px) clamp(20px,5vw,72px) clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
@@ -252,7 +272,7 @@ section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
 /* good company */
 .company{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(20px,3vw,40px) 0;margin:0 0 clamp(32px,5vh,56px)}
 .track{display:flex;width:max-content}
-.js .track{animation:slide 52s linear infinite}
+.js .track{animation:slide 130s linear infinite}
 .company:hover .track,.company.off .track{animation-play-state:paused}
 .track ul{display:flex;align-items:center;flex:none}
 .track li{display:flex;align-items:center;font-size:clamp(3.2rem,9vw,8.4rem);line-height:1.05;letter-spacing:-.05em;white-space:nowrap}
@@ -261,7 +281,51 @@ section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
 .track li::after{content:"";width:.3em;height:.3em;border-radius:50%;background:var(--sun);margin:0 .45em;flex:none}
 @keyframes slide{to{transform:translateX(-50%)}}
 .note{font-size:clamp(1.15rem,1.8vw,1.55rem);font-weight:300;line-height:1.5;max-width:40ch}
-.note b{font-weight:600}
+/* the names, as links to the tracks */
+.credits{border-top:1px solid var(--line);margin-top:clamp(40px,6vh,64px)}
+.credits a,.reading a{display:grid;grid-template-columns:1fr auto 40px;align-items:center;gap:4px clamp(12px,2vw,28px);min-height:72px;padding:clamp(16px,2vw,24px) 0;border-bottom:1px solid var(--line);position:relative}
+.credits h3{font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.05;letter-spacing:-.04em;display:flex;align-items:center;transition:color .4s}
+.credits li:nth-child(odd) h3{font-weight:700}
+.credits li:nth-child(even) h3{font-weight:200}
+.credits h3::before,.reading h3::before{content:"";flex:none;width:0;height:.42em;border-radius:50%;background:var(--sun);transform:scale(0);transition:transform .5s var(--ease),width .5s var(--ease),margin .5s var(--ease)}
+.credits .m{text-align:right;color:var(--muted);font-size:.95rem;line-height:1.4}
+.credits .m b{display:block;color:var(--cream);font-weight:500;font-size:1.05rem}
+.credits .sep{display:none}
+.credits .ar,.reading .ar,.guests .ar{justify-self:end;width:22px;height:22px;color:var(--muted);transition:transform .5s var(--ease),color .4s}
+.credits a:hover h3{color:#fff}
+.credits a:hover h3::before,.credits a:focus-visible h3::before,.reading a:hover h3::before,.reading a:focus-visible h3::before{transform:scale(1);width:.42em;margin-right:.4em}
+.credits a:hover .ar,.credits a:focus-visible .ar,.reading a:hover .ar,.reading a:focus-visible .ar,.guests a:hover .ar,.guests a:focus-visible .ar{transform:translate(4px,-4px);color:var(--gold)}
+.credits a:focus-visible,.reading a:focus-visible,.guests a:focus-visible{outline-offset:-2px}
+/* guest spots: quieter rows */
+.guestwrap{margin-top:clamp(56px,9vh,96px)}
+.guests{border-top:1px solid var(--line)}
+.guests a{display:grid;grid-template-columns:1fr auto 22px;align-items:center;gap:4px clamp(12px,2vw,28px);min-height:60px;padding:12px 0;border-bottom:1px solid var(--line)}
+.guests b{font-weight:500;color:var(--cream);transition:color .4s}
+.guests .who{color:var(--muted);margin-left:12px}
+.guests .gy{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.guests .ar{width:16px;height:16px}
+.guests a:hover b{color:#fff}
+
+/* kind words */
+.pull{margin:0 0 clamp(72px,12vh,140px)}
+.pull blockquote{margin:0}
+.pull p{max-width:20ch;text-wrap:balance;font-size:clamp(2.3rem,5.6vw,5.6rem);font-weight:200;line-height:1;letter-spacing:-.045em;text-indent:-.42em;margin-left:.42em}
+.pull p b{font-weight:800}
+.pull .qm{color:var(--gold);font-weight:200}
+.pull figcaption{margin-top:clamp(28px,5vh,52px)}
+.pull figcaption a{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);position:relative;padding-left:16px}
+.pull figcaption a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold)}
+.pull figcaption b{color:var(--cream);font-weight:500}
+.pull figcaption .ar{width:14px;height:14px;vertical-align:-.05em;margin-left:2px;transition:transform .5s var(--ease),color .4s}
+.pull figcaption a:hover .ar,.pull figcaption a:focus-visible .ar{transform:translate(3px,-3px);color:var(--gold)}
+.reading{border-top:1px solid var(--line)}
+.reading a{grid-template-columns:clamp(100px,10vw,150px) 1fr auto 40px}
+.reading .yr{font-size:clamp(1.9rem,3.2vw,3rem);font-weight:100;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--muted);transition:color .4s}
+.reading h3{font-size:clamp(1.2rem,1.9vw,1.7rem);font-weight:600;letter-spacing:-.025em;line-height:1.15;display:flex;align-items:center}
+.reading small{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
+.reading .m{color:var(--muted);font-size:.95rem;text-align:right}
+.reading .yrm{display:none}
+.reading a:hover .yr,.reading a:focus-visible .yr{color:var(--cream)}
 
 /* footer: the sun sets on Brooklyn */
 footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;padding-bottom:clamp(240px,26vw,380px);isolation:isolate}
@@ -311,6 +375,9 @@ footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;paddi
   .js .vgrid{grid-template-columns:1fr clamp(300px,27vw,400px)}
   .js .nowshow{display:block;position:sticky;top:48px}
 }
+@media (min-width:1100px){
+  .vault a{grid-template-columns:clamp(100px,10vw,150px) minmax(max-content,1fr) auto 40px}
+}
 @media (max-width:999px){
   .vault a{grid-template-columns:64px 1fr 22px;grid-template-areas:"img t ar" "img m ar";gap:2px 16px;padding:14px 0}
   .vault .th{display:block;grid-area:img;width:64px;height:64px;border-radius:4px;object-fit:cover}
@@ -320,9 +387,19 @@ footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;paddi
   .vault .yrm{display:inline}
   .vault .ar{grid-area:ar}
   .vault a.is-on:not(:hover):not(:focus-visible) h3::before{width:0;margin:0;transform:scale(0)}
+  .reading a{grid-template-columns:1fr 22px;grid-template-areas:"t ar" "m ar";gap:4px 16px;padding:16px 0}
+  .reading .yr{display:none}
+  .reading .tt{grid-area:t}
+  .reading .m{grid-area:m;text-align:left;font-size:.88rem}
+  .reading .yrm{display:inline}
+  .reading .ar{grid-area:ar}
 }
 
 /* ---------- tablet ---------- */
+@media (min-width:1024px) and (max-width:1199px){
+  .clock{padding-left:0}
+  .billing a{padding:0 8px}
+}
 @media (max-width:1023px){
   .topbar{grid-template-columns:1fr auto;row-gap:0}
   .billing{grid-column:1/-1;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
@@ -333,7 +410,7 @@ footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;paddi
 @media (max-width:899px){
   .dock .next{display:none}
   .albums{gap:16px}
-  .albums .tile:nth-child(2){margin-top:56px}
+  .albums>:nth-child(2){margin-top:56px}
   .cinema{grid-template-columns:1fr;gap:36px}
   .kids{grid-template-columns:1fr;max-width:480px;margin:0 auto}
   .kid:nth-child(2){translate:none}
@@ -370,7 +447,7 @@ footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;paddi
   .albums{margin-bottom:64px}
   .albums .cap .yr{font-size:2.6rem}
   .albums .cap h3{font-size:1.2rem}
-  .albums .cap .m,.cap .m{font-size:.84rem}
+  .albums .cap .m,.cap .m,.acc{font-size:.84rem}
   .singles{grid-template-columns:1fr 1fr;gap:32px 16px}
   .singles>:nth-child(n){margin-top:0}
   .singles>:nth-child(even){margin-top:36px}
@@ -400,12 +477,24 @@ footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;paddi
   .label{width:40%}
   .kid[data-player]{flex-wrap:wrap}
   .kid[data-player] .txt{flex:1}
-  .company{padding:20px 0}
-  .track{width:auto!important;animation:none!important;flex-wrap:wrap}
-  .track ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:0 var(--pad);row-gap:4px}
-  .track ul[aria-hidden]{display:none}
-  .track li{font-size:2rem}
-  .track li:last-child::after{display:none}
+  .company{display:none}
+  .note{font-size:1.15rem}
+  .credits{margin-top:28px}
+  .credits a{grid-template-columns:1fr 22px;grid-template-areas:"t ar" "m ar";gap:6px 16px;padding:16px 0}
+  .credits h3{grid-area:t;font-size:2rem}
+  .credits .m{grid-area:m;text-align:left;font-size:.88rem}
+  .credits .m b{display:inline;font-size:.88rem}
+  .credits .sep{display:inline}
+  .credits .ar{grid-area:ar}
+  .guests a{grid-template-columns:1fr auto 16px;font-size:.95rem;padding:12px 0}
+  .guests .who{display:block;font-size:.88rem;margin:2px 0 0}
+  .pull p{font-size:2.3rem;max-width:none}
+  .pull figcaption a{flex-direction:column;align-items:flex-start;gap:2px;padding-top:4px;padding-bottom:4px}
+  .pull .sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pull{margin-bottom:56px}
+  .guestwrap{margin-top:56px}
+  .reel+.reel h3{font-size:1.4rem}
+  .said{margin-top:10px;padding-left:12px}
   footer{margin-top:96px;padding-bottom:220px}
   .dusk{width:110vw;right:-40vw;bottom:-60vw}
   .sign{font-size:2.7rem}
@@ -417,6 +506,8 @@ html:not(.js) .track{width:auto;flex-wrap:wrap}
 html:not(.js) .track ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:0 var(--pad)}
 html:not(.js) .track ul[aria-hidden]{display:none}
 html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
+html:not(.js) .track li:nth-child(n+6){display:none}
+html:not(.js) .track li:nth-child(5)::after{display:none}
 
 @media (max-width:599px){
   html:not(.js) .kid[data-player]{flex-direction:column;align-items:stretch}
@@ -432,6 +523,8 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
   .track ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:0 var(--pad)}
   .track ul[aria-hidden]{display:none}
   .track li{font-size:clamp(2.2rem,6vw,5rem)}
+  .track li:nth-child(n+6){display:none}
+  .track li:nth-child(5)::after{display:none}
 }
 </style>
 </head>
@@ -455,6 +548,7 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
       <a href="#kids">For the kids</a>
       <a href="#vault">Vault</a>
       <a href="#company">Company</a>
+      <a href="#press">Press</a>
     </nav>
   </div>
   <div class="wrap hero-main">
@@ -498,21 +592,26 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
 
       <p class="sub rv">Albums <span>2</span></p>
       <div class="albums">
-        <a class="tile rv" style="--c:#b8452c" href="https://open.spotify.com/album/12OOsuPWZJg0QcPNAgzgvq" target="_blank" rel="noopener">
-          <span class="art"><img src="../../img/covers/prisoners-cinema.jpg" width="640" height="640" loading="lazy" alt="Prisoner’s Cinema cover: two men sit in red cinema seats under a single beam of light."></span>
-          <div class="cap"><span class="yr">2016</span><h3>Prisoner’s Cinema</h3><span class="m">Album</span></div>
-        </a>
-        <a class="tile rv" style="--c:#c8302a" href="https://open.spotify.com/album/2nJ6yF6gn7Djls9bc8bKNi" target="_blank" rel="noopener">
-          <span class="art"><img src="../../img/covers/the-wheelhouse.jpg" width="640" height="640" loading="lazy" alt="The Wheelhouse cover: a big red sun disc over a dark green wall."></span>
-          <div class="cap"><span class="yr">2011</span><h3>The Wheelhouse</h3><span class="m">Album</span></div>
-        </a>
+        <div class="rv">
+          <a class="tile" style="--c:#b8452c" href="https://open.spotify.com/album/12OOsuPWZJg0QcPNAgzgvq" target="_blank" rel="noopener">
+            <span class="art"><img src="../../img/covers/prisoners-cinema.jpg" width="640" height="640" loading="lazy" alt="Prisoner’s Cinema cover: two men sit in red cinema seats under a single beam of light."></span>
+            <div class="cap"><span class="yr">2016</span><h3>Prisoner’s Cinema</h3><span class="m">Album · with Box B</span></div>
+          </a>
+        </div>
+        <div class="rv">
+          <a class="tile" style="--c:#c8302a" href="https://open.spotify.com/album/2nJ6yF6gn7Djls9bc8bKNi" target="_blank" rel="noopener">
+            <span class="art"><img src="../../img/covers/the-wheelhouse.jpg" width="640" height="640" loading="lazy" alt="The Wheelhouse cover: a big red sun disc over a dark green wall."></span>
+            <div class="cap"><span class="yr">2011</span><h3>The Wheelhouse</h3><span class="m">Album</span></div>
+          </a>
+          <a class="acc" href="https://www.rapreviews.com/2011/12/year-2011-in-review-by-adam-bernard/" target="_blank" rel="noopener"><i aria-hidden="true"></i><span class="t">No. 4 album of 2011 <span>· RapReviews</span> <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+        </div>
       </div>
 
       <p class="sub rv">Singles <span>5</span></p>
       <div class="singles">
         <a class="tile rv" style="--c:#9b3fd0" href="https://open.spotify.com/track/7cMYMXQQnWvFbmRw2MvSFG" target="_blank" rel="noopener">
           <span class="art"><img src="../../img/covers/we-want-more.jpg" width="640" height="640" loading="lazy" alt="We Want More cover: neon pink playback symbols on purple, The Outsiders Vol. 1."></span>
-          <div class="cap"><h3>We Want More</h3><span class="m">2023 · Single · w/ The Outsider Collective</span></div>
+          <div class="cap"><h3>We Want More</h3><span class="m">2023 · Single · w/ The Outsider Collective, KLOU&nbsp;&amp;&nbsp;Eligh</span></div>
         </a>
         <a class="tile rv" style="--c:#c2577a" href="https://open.spotify.com/album/1FBIiOQtKG8VbDZS8QV1Jy" target="_blank" rel="noopener">
           <span class="art"><img src="../../img/covers/damage.jpg" width="640" height="640" loading="lazy" alt="Damage cover: a ruined tower against a pink sky, one small figure at its base."></span>
@@ -543,19 +642,31 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
           <div class="screen"><a href="https://www.youtube.com/watch?v=avbc5pYmFis" target="_blank" rel="noopener" data-yt="avbc5pYmFis" aria-label="Play Winter of Our Discontent">
             <img class="fullframe" src="../../img/video/winter-of-our-discontent.jpg" width="1280" height="720" loading="lazy" alt="Still from Winter of Our Discontent: Jonny October mid-verse on an autumn path.">
             <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
-          <figcaption><h3>Winter of Our Discontent</h3><p>Crowd favorite</p></figcaption>
+          <figcaption><h3>Winter of Our Discontent</h3><p>Crowd favorite</p>
+            <blockquote class="said"><p>“He’s an emcee with the incredibly rare combination of having something to say and having a great personality.”</p><cite><a href="https://adambernard.blogspot.com/2012/06/vid-pick-jonny-october-winter-of-our.html" target="_blank" rel="noopener">Adam Bernard, Adam’s World, 2012<span class="vh">, on Winter of Our Discontent</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></cite></blockquote>
+          </figcaption>
+        </figure>
+        <figure class="reel rv">
+          <div class="screen"><a href="https://www.youtube.com/watch?v=o9_V3K_ICJM" target="_blank" rel="noopener" data-yt="o9_V3K_ICJM" aria-label="Play S.R.I.">
+            <img class="fullframe" src="../../img/video/sri.jpg" width="1280" height="720" loading="lazy" alt="Still from S.R.I.: two men in scrubs operate on a seated man’s bloodied head in a cluttered basement.">
+            <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
+          <figcaption><h3>S.R.I.</h3><p>2010 · prod. J.J. Brown · directed by Ethan Blum &amp; Jed I. Rosenberg</p></figcaption>
         </figure>
         <figure class="reel rv">
           <div class="screen"><a href="https://www.youtube.com/watch?v=WRfJ3DWle8M" target="_blank" rel="noopener" data-yt="WRfJ3DWle8M" aria-label="Play Off the Grid">
             <img src="../../img/video/off-the-grid.jpg" width="1280" height="720" loading="lazy" alt="Still from Off the Grid: a man in a knit cap aims a rifle in a snowy wood.">
             <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
-          <figcaption><h3>Off the Grid</h3><p>Cinematic</p></figcaption>
+          <figcaption><h3>Off the Grid</h3><p>Cinematic</p>
+            <blockquote class="said"><p>“Sorta like an indie hip-hop version of The Revenant, but without the bear.”</p><cite><a href="https://adambernard.blogspot.com/2016/02/nyc-scene-report-starchild-new-romantic.html" target="_blank" rel="noopener">Adam Bernard, Adam’s World, 2016<span class="vh">, on Off the Grid</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></cite></blockquote>
+          </figcaption>
         </figure>
         <figure class="reel rv">
           <div class="screen"><a href="https://www.youtube.com/watch?v=622mFNBk2BE" target="_blank" rel="noopener" data-yt="622mFNBk2BE" aria-label="Play In the Tall Grass">
             <img src="../../img/video/in-the-tall-grass.jpg" width="1280" height="720" loading="lazy" alt="Still from In the Tall Grass: figures in white space suits in a forest.">
             <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
-          <figcaption><h3>In the Tall Grass</h3><p>Cinematic · Sci-fi</p></figcaption>
+          <figcaption><h3>In the Tall Grass</h3><p>Cinematic · Sci-fi</p>
+            <blockquote class="said"><p>“Jonny October at his <span class="nw">thought-provoking</span> best.”</p><cite><a href="https://adambernard.blogspot.com/2016/03/vid-pick-jonny-october-boxb-in-tall.html" target="_blank" rel="noopener">Adam Bernard, Adam’s World, 2016<span class="vh">, on In the Tall Grass</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></cite></blockquote>
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -605,6 +716,7 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
           <li><a class="is-on" href="https://jonnyoctober.bandcamp.com/track/allison-and-it-lives" target="_blank" rel="noopener"><span class="yr">2014</span><img class="th" src="../../img/covers/allison.jpg" width="700" height="700" loading="lazy" alt=""><h3>Allison, And It Lives!</h3><span class="m"><span class="yrm">2014 · </span>Single</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
           <li><a href="https://jonnyoctober.bandcamp.com/track/ill-come-when-you-call" target="_blank" rel="noopener"><span class="yr">2014</span><img class="th" src="../../img/covers/ill-come.jpg" width="700" height="700" loading="lazy" alt=""><h3>I’ll Come When You Call</h3><span class="m"><span class="yrm">2014 · </span>Single</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
           <li><a href="https://jonnyoctober.bandcamp.com/album/loosies-ep" target="_blank" rel="noopener"><span class="yr">2012</span><img class="th" src="../../img/covers/loosies.jpg" width="700" height="700" loading="lazy" alt=""><h3>Loosies EP</h3><span class="m"><span class="yrm">2012 · </span>EP · 6 tracks</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/new-jeruz-to-brooklyn" target="_blank" rel="noopener"><span class="yr">2011</span><img class="th" src="../../img/covers/new-jeruz.jpg" width="700" height="700" loading="lazy" alt=""><h3>New Jeruz to Brooklyn</h3><span class="m"><span class="yrm">2011 · </span>w/&nbsp;Tony&nbsp;Wiz · prod.&nbsp;J.J.&nbsp;Brown</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
           <li><a href="https://jonnyoctober.bandcamp.com/track/occupy-brooklyn-freestyle-memo-for-occupy-wall-street" target="_blank" rel="noopener"><span class="yr">2011</span><img class="th" src="../../img/covers/occupy-brooklyn.jpg" width="700" height="700" loading="lazy" alt=""><h3>Occupy Brooklyn</h3><span class="m"><span class="yrm">2011 · </span>Freestyle · prod. Quantic</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
           <li><a href="https://jonnyoctober.bandcamp.com/track/fast-lane-remix-j-j-brown-and-jonny-october" target="_blank" rel="noopener"><span class="yr">2010</span><img class="th" src="../../img/covers/fast-lane.jpg" width="700" height="700" loading="lazy" alt=""><h3>Fast Lane (Remix)</h3><span class="m"><span class="yrm">2010 · </span>Remix · w/ J.J. Brown</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
           <li><a href="https://jonnyoctober.bandcamp.com/track/arcade-daze" target="_blank" rel="noopener"><span class="yr">2009</span><img class="th" src="../../img/covers/arcade-daze.jpg" width="700" height="700" loading="lazy" alt=""><h3>Arcade Daze</h3><span class="m"><span class="yrm">2009 · </span>Freestyle · prod. Bobby Heist</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
@@ -614,6 +726,7 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
             <img class="on" src="../../img/covers/allison.jpg" width="700" height="700" loading="lazy" alt="">
             <img src="../../img/covers/ill-come.jpg" width="700" height="700" loading="lazy" alt="">
             <img src="../../img/covers/loosies.jpg" width="700" height="700" loading="lazy" alt="">
+            <img src="../../img/covers/new-jeruz.jpg" width="700" height="700" loading="lazy" alt="">
             <img src="../../img/covers/occupy-brooklyn.jpg" width="700" height="700" loading="lazy" alt="">
             <img src="../../img/covers/fast-lane.jpg" width="700" height="700" loading="lazy" alt="">
             <img src="../../img/covers/arcade-daze.jpg" width="700" height="700" loading="lazy" alt="">
@@ -624,18 +737,51 @@ html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
     </div>
   </section>
 
-  <section id="company" aria-labelledby="h-company" data-next="the top" data-n="" data-to="#top">
+  <section id="company" aria-labelledby="h-company" data-next="Kind words" data-n="07" data-to="#press">
     <div class="wrap">
       <div class="sh rv"><span class="num" aria-hidden="true">06</span><span class="rule"></span><div><h2 id="h-company">Good company</h2></div></div>
     </div>
     <div class="company" data-marquee aria-hidden="true">
       <div class="track">
-        <ul><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li></ul>
-        <ul aria-hidden="true"><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li></ul>
+        <ul><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li><li>Louis Logic</li><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li><li>Louis Logic</li></ul>
+        <ul aria-hidden="true"><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li><li>Louis Logic</li><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li><li>Louis Logic</li></ul>
       </div>
     </div>
     <div class="wrap">
-      <p class="note rv">Tracks and features alongside <b>Masta Ace</b>, <b>Open Mike Eagle</b>, <b>Homeboy Sandman</b>, and <b>Grieves</b>, among others.</p>
+      <p class="note rv">Tracks alongside Masta Ace, Open Mike Eagle, Homeboy Sandman, Grieves and Louis Logic, among others.</p>
+      <ul class="credits rv">
+          <li><a href="https://jonnyoctober.bandcamp.com/track/crazy-aint-contagious-feat-masta-ace" target="_blank" rel="noopener"><h3>Masta Ace</h3><span class="m"><b>Crazy Ain’t Contagious</b><span class="sep" aria-hidden="true"> · </span><span class="vh">, from </span>The Wheelhouse</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/jealousy-ft-open-mike-eagle" target="_blank" rel="noopener"><h3>Open Mike Eagle</h3><span class="m"><b>Jealousy</b><span class="sep" aria-hidden="true"> · </span><span class="vh">, from </span>Prisoner’s Cinema</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/brooklyn-bards-ft-homeboy-sandman" target="_blank" rel="noopener"><h3>Homeboy Sandman</h3><span class="m"><b>Brooklyn Bards</b><span class="sep" aria-hidden="true"> · </span><span class="vh">, from </span>The Wheelhouse</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/bombs-away-ft-grieves" target="_blank" rel="noopener"><h3>Grieves</h3><span class="m"><b>Bombs Away</b><span class="sep" aria-hidden="true"> · </span><span class="vh">, from </span>The Wheelhouse</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/eighty-year-old-bachelor-feat-louis-logic" target="_blank" rel="noopener"><h3>Louis Logic</h3><span class="m"><b>Eighty Year Old Bachelor</b><span class="sep" aria-hidden="true"> · </span><span class="vh">, from </span>The Wheelhouse</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      </ul>
+      <div class="guestwrap">
+        <p class="sub rv">Guest spots <span>4</span></p>
+        <ul class="guests rv">
+          <li><a href="https://officialphilter.bandcamp.com/track/pretty-lights-feat-jonny-october" target="_blank" rel="noopener"><span class="gt"><b>Pretty Lights</b><span class="vh"> · </span><span class="who">Philter</span></span><span class="gy">2019</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://officialphilter.bandcamp.com/track/death-comes-your-way-feat-jonny-october" target="_blank" rel="noopener"><span class="gt"><b>Death Comes Your Way</b><span class="vh"> · </span><span class="who">Philter</span></span><span class="gy">2016</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://themctype.bandcamp.com/track/shut-up-feat-jonny-october" target="_blank" rel="noopener"><span class="gt"><b>Shut Up</b><span class="vh"> · </span><span class="who">The MC Type</span></span><span class="gy">2013</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://music.apple.com/us/album/froze-prose-part-2-feat-block-mccloud-king-magnetic/338561613?i=338561830" target="_blank" rel="noopener"><span class="gt"><b>Froze Prose Part 2, with Craig G</b><span class="vh"> · </span><span class="who">J.J. Brown</span></span><span class="gy">2009</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="press" aria-labelledby="h-press" data-next="the top" data-n="" data-to="#top">
+    <div class="wrap">
+      <div class="sh rv"><span class="num" aria-hidden="true">07</span><span class="rule"></span><div><h2 id="h-press">Kind words</h2></div></div>
+      <figure class="pull rv">
+        <blockquote><p><span class="qm">“</span><b>Jonny October is a storyteller</b> and The Wheelhouse showcases that ability perfectly.<span class="qm">”</span></p></blockquote>
+        <figcaption><a href="https://www.rapreviews.com/2011/12/year-2011-in-review-by-adam-bernard/" target="_blank" rel="noopener"><b>Adam Bernard, RapReviews</b><span class="sep"> · </span><span>Year 2011 in review, No.&nbsp;4 <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a></figcaption>
+      </figure>
+      <p class="sub rv">Further reading <span>4</span></p>
+      <ul class="reading rv">
+          <li><a href="https://www.rapreviews.com/2012/01/jonny-october-interview/" target="_blank" rel="noopener"><span class="yr">2012</span><div class="tt"><h3>The Jonny October interview</h3><small>Where the name comes from.</small></div><span class="m"><span class="yrm">2012 · </span>RapReviews</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://www.appletonradio.com/episodes/ar-0051" target="_blank" rel="noopener"><span class="yr">2012</span><div class="tt"><h3>We hate rappers, with PackFM</h3></div><span class="m"><span class="yrm">2012 · </span>Appleton Radio</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://cwrite.wordpress.com/2010/06/07/the-time-is-now-for-hip-hop-artist-jonny-october/" target="_blank" rel="noopener"><span class="yr">2010</span><div class="tt"><h3>The time is now for hip-hop artist Jonny October</h3></div><span class="m"><span class="yrm">2010 · </span>The Ride</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://ugsmag.com/jonny-october-s-r-i-video/" target="_blank" rel="noopener"><span class="yr">2010</span><div class="tt"><h3>S.R.I. video premiere</h3></div><span class="m"><span class="yrm">2010 · </span>UGSMAG</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      </ul>
     </div>
   </section>
 
