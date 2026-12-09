@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonny October</title>
+<meta name="description" content="Jonny October. Film-meets-hip-hop out of Brooklyn. Albums, singles, videos, songs for the kids and the Bandcamp vault, all in one place.">
+<meta property="og:title" content="Jonny October">
+<meta property="og:description" content="Film-meets-hip-hop out of Brooklyn.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://jonnyoctober.com/img/covers/the-wheelhouse.jpg">
+<meta name="theme-color" content="#11151c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e3562f'/%3E%3Cstop offset='.55' stop-color='%23c4472a'/%3E%3Cstop offset='1' stop-color='%238f3a22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Crect x='35' y='2' width='3' height='46' fill='%23e8b86b'/%3E%3C/svg%3E">
+<link rel="preload" href="../../fonts/sora-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=' js'</script>
+<style>
+@font-face{font-family:Sora;src:url(../../fonts/sora-latin-var.woff2) format('woff2');font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sora;src:url(../../fonts/sora-latin-ext-var.woff2) format('woff2');font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#11151c;--ink-2:#0b0e13;--ink-3:#171c25;
+  --cream:#ece6d8;--paper:#f6f1e6;--muted:#8a8f98;--muted-ink:#5a5e66;--line:rgba(236,230,216,.10);--line-2:rgba(236,230,216,.18);
+  --sun-1:#e3562f;--sun-2:#c4472a;--sun-3:#8f3a22;--gold:#e8b86b;--rust:#9a3a20;
+  --sun:linear-gradient(100deg,var(--sun-1) 0%,var(--sun-2) 52%,var(--sun-3) 100%);
+  --pad:clamp(20px,5vw,72px);--max:1360px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ink);color:var(--cream);font:300 1.0625rem/1.6 Sora,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+ul{list-style:none;margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);position:relative}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--cream);color:var(--ink);padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:16px}
+.ar{width:.8em;height:.8em;flex:none;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* grain, like printed paper */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.05;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- hero: the poster at sunset ---------- */
+.hero{--p:0;position:relative;min-height:min(100vh,1040px);min-height:min(100svh,1040px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding-top:18px;font-size:.95rem;font-weight:400;color:var(--muted);position:relative;z-index:3}
+.brand{color:var(--cream);font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--sun);position:relative;flex:none}
+.brand i::after{content:"";position:absolute;left:58%;top:-2px;width:1.5px;height:12px;background:var(--gold)}
+.clock{font-variant-numeric:tabular-nums;padding-left:clamp(0px,4vw,64px)}
+.clock .s{display:none}
+.billing{display:flex;align-items:center;gap:0 2px;font-size:.95rem;font-weight:400;color:var(--muted)}
+.billing a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:999px;white-space:nowrap;transition:color .3s}
+.billing a:last-child{padding-right:0}
+.billing a:hover{color:var(--cream)}
+
+.scene{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.scene::after,.end::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(40px,6vh,70px);background:linear-gradient(rgba(17,21,28,0),var(--ink))}
+.stars{position:absolute;left:0;top:0;width:100%;height:62%;fill:var(--cream);opacity:calc(.12 + var(--p)*1.3)}
+.glow{position:absolute;left:0;right:0;bottom:0;height:60%;background:radial-gradient(70% 70% at 72% 100%,rgba(227,86,47,.20),rgba(143,58,34,.08) 45%,transparent 75%);opacity:calc(1 - var(--p)*.9)}
+.sunwrap{position:absolute;right:calc(var(--d)*-.27);bottom:calc(var(--d)*-.40);width:var(--d);height:var(--d);--d:min(118vh,1240px,84vw);transform:translate3d(0,calc(var(--p)*var(--d)*.7),0);will-change:transform}
+.sun{position:absolute;inset:0;border-radius:50%;background:var(--sun);box-shadow:0 0 160px 10px rgba(227,86,47,.16)}
+.sun::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,#a8391f,#5e2216);opacity:calc(var(--p)*1.15)}
+.sun::after{content:"";position:absolute;left:50%;top:0;width:2px;height:58%;background:var(--gold);transform-origin:top;transform:translateX(-50%)}
+.sky{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(120px,19vh,190px)}
+.sky{--sf:#1a1b23;--sn:#0d1015;--wo:min(1,calc(.35 + var(--p)*1.6))}
+
+.hero-main{flex:1;position:static;display:flex;flex-direction:column;justify-content:center;padding-top:4vh;padding-bottom:4vh}
+.copy{transform:translate3d(0,calc(var(--p)*-14vh),0);opacity:calc(1 - var(--p)*.85)}
+.kicker{font-size:clamp(1rem,1.4vw,1.2rem);font-weight:400;color:var(--muted);margin-bottom:clamp(14px,2.6vh,30px)}
+.kicker b{color:var(--cream);font-weight:500}
+h1{font-size:clamp(5.4rem,17.2vw,18.5rem);line-height:.8;letter-spacing:-.055em;margin-left:-.06em}
+h1 span{display:block}
+h1 .j{font-weight:800}
+h1 .o{color:var(--paper);font-weight:200;letter-spacing:-.05em;padding-left:.62em;text-shadow:0 2px 30px rgba(70,20,8,.35)}
+.lede{max-width:34ch;margin-top:clamp(26px,4.6vh,52px)}
+.lede p:first-child{font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:300;line-height:1.45}
+.lede p:first-child strong{font-weight:600}
+.lede p+p{color:var(--muted);font-size:1rem;margin-top:14px}
+.scrollcue{display:inline-flex;align-items:center;gap:14px;min-height:44px;margin:0 0 26px;color:var(--cream);opacity:.8;font-size:.95rem;position:relative;transition:opacity .3s}
+.scrollcue::before{content:"";width:2px;height:44px;background:var(--gold)}
+.scrollcue:hover{opacity:1}
+
+@keyframes rise{from{transform:translateY(14%)}to{transform:none}}
+@keyframes draw{from{transform:translateX(-50%) scaleY(0)}to{transform:translateX(-50%) scaleY(1)}}
+@keyframes up{from{transform:translateY(.18em)}to{transform:none}}
+.js .sun{animation:rise 1.8s var(--ease) both}
+.js .sun::after{animation:draw 1.2s .6s var(--ease) both}
+.js h1 span{animation:up 1s var(--ease) both}
+.js h1 .o{animation-delay:.12s}
+.js .lede,.js .kicker{animation:up 1s .25s var(--ease) both}
+
+/* ---------- sections ---------- */
+section{padding:clamp(88px,14vh,160px) 0 0;position:relative}
+.sh{display:grid;grid-template-columns:auto auto 1fr;justify-content:start;align-items:end;gap:0 clamp(18px,2.4vw,36px);margin-bottom:clamp(40px,7vh,80px)}
+.num{font-size:clamp(5.5rem,13vw,12rem);font-weight:100;line-height:.74;letter-spacing:-.06em;opacity:.9;font-variant-numeric:tabular-nums}
+.rule{width:2px;height:clamp(72px,11vw,150px);background:var(--gold);transform-origin:bottom;align-self:end}
+.sh h2{font-size:clamp(2.2rem,5vw,4.6rem);font-weight:800;line-height:.95;letter-spacing:-.04em}
+.sh p{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);margin-top:12px;max-width:44ch}
+
+/* listen */
+.platforms{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.platforms a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 0;min-height:88px;padding:clamp(20px,3vw,34px) 0;border-bottom:1px solid var(--line);position:relative}
+.platforms a:nth-child(odd){padding-right:clamp(20px,3vw,48px);border-right:1px solid var(--line)}
+.platforms a:nth-child(even){padding-left:clamp(20px,3vw,48px)}
+.pdot{width:.42em;height:.42em;border-radius:50%;background:var(--sun);font-size:clamp(1.9rem,4.4vw,4rem);margin-right:0;transform:scale(0);width:0;transition:transform .5s var(--ease),width .5s var(--ease),margin .5s var(--ease)}
+.pn{font-size:clamp(1.9rem,4.4vw,4rem);font-weight:200;letter-spacing:-.035em;line-height:1;transition:color .4s}
+.pk{grid-column:2;grid-row:2;color:var(--muted);font-size:.95rem;font-weight:400}
+.platforms .ar{grid-column:3;grid-row:1/span 2;width:24px;height:24px;color:var(--muted);transition:transform .5s var(--ease),color .4s}
+.platforms a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.platforms a:nth-child(odd)::after{right:clamp(20px,3vw,48px)}
+.platforms a:nth-child(even)::after{left:clamp(20px,3vw,48px)}
+.platforms a:hover .pn,.platforms a:focus-visible .pn{color:#fff}
+.platforms a:hover .pdot,.platforms a:focus-visible .pdot{transform:scale(1);width:.42em;margin-right:.32em}
+.platforms a:hover::after,.platforms a:focus-visible::after{transform:scaleX(1)}
+.platforms a:hover .ar,.platforms a:focus-visible .ar{transform:translate(4px,-4px);color:var(--gold)}
+.platforms a:focus-visible{outline-offset:-2px}
+
+/* covers */
+.sub{display:flex;align-items:baseline;gap:14px;font-size:1rem;font-weight:500;margin:0 0 22px}
+.sub span{color:var(--muted);font-weight:300}
+.albums{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:clamp(72px,12vh,140px)}
+.albums .tile:nth-child(2){margin-top:clamp(80px,22vh,240px)}
+.singles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,6vw,80px) clamp(16px,2vw,28px);align-items:start}
+.singles>:nth-child(3n+2){margin-top:clamp(56px,9vh,104px)}
+.singles>:nth-child(3n){margin-top:clamp(20px,3.6vh,40px)}
+.tile{display:block;position:relative;border-radius:6px}
+.art{display:block;position:relative;border-radius:4px;transition:transform .7s var(--ease)}
+.art::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--c,var(--sun-2));filter:blur(48px);opacity:0;transform:translateY(8%) scale(.9);transition:opacity .7s var(--ease),transform .7s var(--ease);z-index:-1}
+.art img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 1px 0 rgba(255,255,255,.04),0 24px 48px -28px rgba(0,0,0,.9)}
+.tile:hover .art,.tile:focus-visible .art{transform:translateY(-10px)}
+.tile:hover .art::before,.tile:focus-visible .art::before{opacity:.75;transform:translateY(14%) scale(1.05)}
+.tile:focus-visible{outline-offset:8px}
+.cap{display:block;margin-top:18px}
+.cap h3{font-weight:700;font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.15;letter-spacing:-.02em;transition:color .4s}
+.cap .m{display:block;color:var(--muted);font-size:.92rem;margin-top:6px}
+.albums .cap{margin-top:22px}
+.albums .cap .yr{display:block;font-size:clamp(3.4rem,6.4vw,6.6rem);font-weight:100;line-height:.8;letter-spacing:-.055em;margin-bottom:14px}
+.albums .cap h3{font-size:clamp(1.6rem,2.6vw,2.5rem);font-weight:800;letter-spacing:-.035em}
+.tile:hover h3{color:#fff}
+.span{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.4vw,32px);overflow:hidden}
+.span::before{content:"";position:absolute;left:clamp(18px,2.4vw,32px);top:clamp(18px,2.4vw,32px);bottom:clamp(18px,2.4vw,32px);width:2px;background:var(--gold)}
+.span>*{padding-left:clamp(16px,2vw,28px)}
+.span b{display:block;font-size:clamp(2.8rem,5.4vw,5.6rem);font-weight:100;line-height:.9;letter-spacing:-.055em}
+.span i{display:block;font-style:normal;font-size:clamp(2.8rem,5.4vw,5.6rem);font-weight:100;line-height:.9;letter-spacing:-.055em;color:var(--muted)}
+.span small{display:block;font-size:.92rem;color:var(--muted);margin-top:16px}
+.span .mini-sun{position:absolute;right:-18%;top:-18%;width:52%;aspect-ratio:1;border-radius:50%;background:var(--sun);opacity:.9;padding:0}
+.span .mini-sun::after{content:"";position:absolute;left:40%;top:0;width:2px;height:100%;background:var(--gold)}
+
+/* videos */
+.cinema{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vh,72px) clamp(16px,2.4vw,32px)}
+.reel:first-child{grid-column:1/-1}
+.screen{position:relative;aspect-ratio:2.39/1;background:#000;border-radius:8px;overflow:hidden}
+.screen.on{aspect-ratio:16/9}
+.screen a{position:absolute;inset:0;display:block}
+.screen img{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);transition:transform 1.2s var(--ease)}
+.screen .fullframe{top:38%;transform:translateY(-38%)}
+.screen a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,19,0) 55%,rgba(11,14,19,.5))}
+.screen a:hover img,.screen a:focus-visible img{transform:translateY(-50%) scale(1.03)}
+.screen a:hover .fullframe,.screen a:focus-visible .fullframe{transform:translateY(-38%) scale(1.03)}
+.screen a:focus-visible,.pic a:focus-visible{outline-offset:-4px}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:clamp(14px,2.2vw,30px);bottom:clamp(14px,2.2vw,30px);z-index:2;width:clamp(52px,5.4vw,80px);aspect-ratio:1;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 10px 40px -10px rgba(227,86,47,.6);transition:transform .6s var(--ease)}
+.play::after{content:"";position:absolute;left:62%;top:0;width:1.5px;height:100%;background:var(--gold);opacity:.8}
+.play svg{width:32%;height:32%;fill:var(--ink-2);margin-left:6%;position:relative;z-index:1}
+.screen a:hover .play,.screen a:focus-visible .play,.pic a:hover .play{transform:scale(1.08)}
+.reel figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:18px}
+.reel h3{font-size:clamp(1.4rem,2.4vw,2.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.reel:first-child h3{font-size:clamp(1.9rem,4.4vw,4.2rem);font-weight:800;letter-spacing:-.045em}
+.reel figcaption p{color:var(--muted)}
+
+/* kids: the daytime room */
+.day{position:relative;background:var(--cream);color:var(--ink);border-radius:clamp(28px,4vw,48px);padding:clamp(40px,6vw,88px) clamp(20px,5vw,72px) clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
+.day .sh .num{color:var(--ink);opacity:1}
+.day .sh .rule{background:var(--sun-2)}
+.day .sh p{color:var(--muted-ink)}
+.day :focus-visible{outline-color:var(--ink)}
+.daysun{position:absolute;z-index:-1;right:-6%;top:-14%;width:clamp(180px,26vw,380px);aspect-ratio:1}
+.daysun i{position:absolute;inset:0;border-radius:50%;background:var(--sun)}
+.daysun i::after{content:"";position:absolute;left:44%;top:0;width:2px;height:70%;background:var(--gold)}
+.js .daysun i{animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(12px)}}
+.kids{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,36px)}
+.kid{display:flex;flex-direction:column;background:var(--paper);border-radius:22px;padding:12px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -24px rgba(60,40,20,.45);rotate:-1.6deg;transition:transform .9s var(--ease),opacity .9s var(--ease),rotate .6s var(--ease),translate .6s var(--ease),box-shadow .6s var(--ease)}
+.kid:nth-child(2){rotate:1.2deg;translate:0 10px}
+.kid:nth-child(3){rotate:-.8deg}
+.kid:hover,.kid:focus-within{rotate:0deg;translate:0 -6px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 28px 50px -24px rgba(60,40,20,.5)}
+.pic{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#151515}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic a{position:absolute;inset:0;display:block}
+.pic .play{width:56px;left:14px;bottom:14px}
+.kid .txt{padding:18px 8px 8px}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;color:var(--rust);margin-bottom:6px}
+.kid h3{font-size:clamp(1.3rem,1.8vw,1.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.kid p{color:var(--muted-ink);font-size:.95rem;margin-top:6px;font-weight:400}
+.kid>a{display:flex;flex-direction:column;border-radius:14px}
+.kid .go{display:inline-flex;align-items:center;gap:6px}
+
+/* Happy Homie: the sun is the record */
+.stage{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(90% 80% at 30% 20%,#f6dca4,#e8b86b 70%,#dca557);display:grid;place-items:center}
+.stage audio{width:86%}
+.sunplay{display:none}
+.js .stage audio{display:none}
+.js .sunplay{display:block;position:relative;width:74%;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;transition:transform .6s var(--ease)}
+.ring{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--ink) calc(var(--p,0)*1turn),rgba(17,21,28,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+.disc{position:absolute;inset:0;border-radius:50%;background:var(--sun);box-shadow:0 24px 50px -24px rgba(143,58,34,.8);will-change:transform}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,0) 0 3px,rgba(0,0,0,.06) 3px 4px);-webkit-mask:radial-gradient(circle,transparent 30%,#000 31%,#000 76%,transparent 77%);mask:radial-gradient(circle,transparent 30%,#000 31%,#000 76%,transparent 77%)}
+.disc::after{content:"";position:absolute;left:58%;top:0;width:2px;height:100%;background:var(--gold)}
+.disc svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--cream);font:500 12.5px Sora,sans-serif}
+.label{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border-radius:50%;background:var(--cream);transform:translate(-50%,-50%);display:grid;place-items:center;z-index:1;box-shadow:0 0 0 4px rgba(236,230,216,.25)}
+.label svg{width:34%;height:34%;fill:var(--ink)}
+.label .pl{margin-left:8%}
+.label .pz,.sunplay[aria-pressed=true] .pl,.mini[aria-pressed=true] .pl{display:none}
+.sunplay[aria-pressed=true] .pz,.mini[aria-pressed=true] .pz{display:block;margin:0}
+.sunplay:hover{transform:scale(1.03)}
+.seekrow{display:none}
+.js .seekrow{display:flex;align-items:center;gap:12px;margin-top:8px}
+.seek{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:44px;background:transparent;margin:0;cursor:pointer}
+.seek::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sun-2) calc(var(--p,0)*100%),rgba(17,21,28,.16) 0)}
+.seek::-moz-range-track{height:3px;background:rgba(17,21,28,.16)}
+.seek::-moz-range-progress{height:3px;background:var(--sun-2)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-6.5px}
+.seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.seek:focus-visible{outline-offset:0}
+.time{font-size:.85rem;color:var(--muted-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* vault: list plus a now-showing screen */
+.vgrid{display:grid;grid-template-columns:1fr;gap:clamp(32px,4vw,64px);align-items:start}
+.vault{border-top:1px solid var(--line)}
+.vault a{display:grid;grid-template-columns:clamp(100px,10vw,150px) 1fr auto 40px;align-items:center;gap:clamp(12px,2vw,28px);min-height:72px;padding:clamp(18px,2.4vw,28px) 0;border-bottom:1px solid var(--line);position:relative}
+.vault .yr{font-size:clamp(2.2rem,4.2vw,4rem);font-weight:100;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--muted);transition:color .4s}
+.vault h3{font-size:clamp(1.35rem,2.4vw,2.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;display:flex;align-items:center}
+.vault h3::before{content:"";flex:none;width:0;height:.42em;border-radius:50%;background:var(--sun);transform:scale(0);transition:transform .5s var(--ease),width .5s var(--ease),margin .5s var(--ease)}
+.vault .m{color:var(--muted);font-size:.95rem;text-align:right}
+.vault .ar{justify-self:end;width:22px;height:22px;color:var(--muted);transition:transform .5s var(--ease),color .4s}
+.vault .th{display:none}
+.vault .yrm{display:none}
+.vault a:hover .yr,.vault a:focus-visible .yr,.vault a.is-on .yr{color:var(--cream)}
+.vault a:hover h3::before,.vault a:focus-visible h3::before,.vault a.is-on h3::before{transform:scale(1);width:.42em;margin-right:.4em}
+.vault a:hover .ar,.vault a:focus-visible .ar{transform:translate(4px,-4px);color:var(--gold)}
+.vault a:focus-visible{outline-offset:-2px}
+.nowshow{display:none}
+.nowshow .sc{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--ink-3);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px var(--line)}
+.nowshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.nowshow img.on{opacity:1;transform:none}
+.nowshow p{display:flex;justify-content:space-between;gap:16px;margin-top:16px;color:var(--muted);font-size:.95rem}
+.nowshow b{color:var(--cream);font-weight:500;text-align:right}
+
+/* good company */
+.company{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(20px,3vw,40px) 0;margin:0 0 clamp(32px,5vh,56px)}
+.track{display:flex;width:max-content}
+.js .track{animation:slide 52s linear infinite}
+.company:hover .track,.company.off .track{animation-play-state:paused}
+.track ul{display:flex;align-items:center;flex:none}
+.track li{display:flex;align-items:center;font-size:clamp(3.2rem,9vw,8.4rem);line-height:1.05;letter-spacing:-.05em;white-space:nowrap}
+.track li:nth-child(odd){font-weight:800}
+.track li:nth-child(even){font-weight:100}
+.track li::after{content:"";width:.3em;height:.3em;border-radius:50%;background:var(--sun);margin:0 .45em;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+.note{font-size:clamp(1.15rem,1.8vw,1.55rem);font-weight:300;line-height:1.5;max-width:40ch}
+.note b{font-weight:600}
+
+/* footer: the sun sets on Brooklyn */
+footer{position:relative;margin-top:clamp(96px,14vh,160px);overflow:hidden;padding-bottom:clamp(240px,26vw,380px);isolation:isolate}
+.end{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.dusk{position:absolute;right:calc(min(70vw,820px)*-.2);bottom:calc(min(70vw,820px)*-.52);width:min(70vw,820px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 160px 10px rgba(227,86,47,.14)}
+.dusk::after{content:"";position:absolute;left:46%;top:0;width:2px;height:44%;background:var(--gold)}
+.end .glow{opacity:1;height:70%;background:radial-gradient(60% 70% at 85% 100%,rgba(227,86,47,.18),rgba(143,58,34,.06) 50%,transparent 75%)}
+.end .sky{height:clamp(110px,14vw,170px)}
+.end .sky{--wo:.85}
+.sign{font-size:clamp(2.6rem,6.4vw,6.8rem);line-height:.92;letter-spacing:-.05em;font-weight:800;padding-top:clamp(40px,6vh,72px);border-top:1px solid var(--line)}
+.sign span{display:block;font-weight:100}
+.social{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:clamp(36px,6vh,64px)}
+.social a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border:1px solid var(--line-2);border-radius:999px;font-weight:500;background:rgba(17,21,28,.4);transition:background-color .4s,color .4s,border-color .4s}
+.social a:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.social .ar{width:12px;height:12px}
+.colo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(24px,4vh,40px);color:var(--muted);font-size:.95rem}
+.colo i{font-style:normal;color:var(--gold)}
+.colo a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream)}
+
+/* the dock: next up, or the mini player */
+.dock{position:fixed;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);z-index:50;pointer-events:none}
+.dock>*{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 18px 6px 8px;border-radius:999px;background:rgba(11,14,19,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),0 20px 40px -20px rgba(0,0,0,.8);font-size:.92rem;color:var(--muted);opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s;position:absolute;left:0;bottom:0;white-space:nowrap}
+.dock>.show{opacity:1;transform:none;visibility:visible;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.next{padding-left:16px}
+.next b{color:var(--cream);font-weight:500}
+.next i{width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+.mp b{color:var(--cream);font-weight:500}
+.mp .time{color:var(--muted)}
+.mini{position:relative;width:36px;height:36px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;flex:none}
+.md{position:absolute;inset:0;border-radius:50%;background:var(--sun);overflow:hidden}
+.md::after{content:"";position:absolute;left:58%;top:0;width:1.5px;height:100%;background:var(--gold)}
+.mini::before{content:"";position:absolute;inset:-6px}
+.mini svg{width:13px;height:13px;fill:var(--ink-2);position:relative;z-index:1}
+.mini .pl{margin-left:2px}
+.mp.spin .md{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* reveal: hidden states only exist when JS is on */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.now{transition:none}
+.js .sh .rule{transform:scaleY(0);transition:transform 1.2s .2s var(--ease)}
+.js .sh.in .rule{transform:scaleY(1)}
+
+/* ---------- wide: vault screen ---------- */
+@media (min-width:1000px){
+  .js .vgrid{grid-template-columns:1fr clamp(300px,27vw,400px)}
+  .js .nowshow{display:block;position:sticky;top:48px}
+}
+@media (max-width:999px){
+  .vault a{grid-template-columns:64px 1fr 22px;grid-template-areas:"img t ar" "img m ar";gap:2px 16px;padding:14px 0}
+  .vault .th{display:block;grid-area:img;width:64px;height:64px;border-radius:4px;object-fit:cover}
+  .vault .yr{display:none}
+  .vault h3{grid-area:t;align-self:end;font-size:1.3rem}
+  .vault .m{grid-area:m;text-align:left;align-self:start;font-size:.88rem}
+  .vault .yrm{display:inline}
+  .vault .ar{grid-area:ar}
+  .vault a.is-on:not(:hover):not(:focus-visible) h3::before{width:0;margin:0;transform:scale(0)}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1023px){
+  .topbar{grid-template-columns:1fr auto;row-gap:0}
+  .billing{grid-column:1/-1;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+  .billing::-webkit-scrollbar{display:none}
+  .billing a{padding:0 16px 0 0}
+  .billing a:first-child{padding-left:0}
+}
+@media (max-width:899px){
+  .dock .next{display:none}
+  .albums{gap:16px}
+  .albums .tile:nth-child(2){margin-top:56px}
+  .cinema{grid-template-columns:1fr;gap:36px}
+  .kids{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .kid:nth-child(2){translate:none}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:599px){
+  body{font-size:1rem}
+  .topbar{padding-top:8px;font-size:.88rem}
+  .clock .l{display:none}
+  .clock .s{display:inline}
+  .clock{padding-left:0}
+  .hero{min-height:0}
+  .hero-main{justify-content:flex-start;padding-top:26px;padding-bottom:0;position:relative}
+  h1{font-size:clamp(4.2rem,25vw,8rem);letter-spacing:-.06em}
+  h1 .o{padding-left:0;font-size:.82em}
+  .scene{position:relative;inset:auto;height:clamp(270px,80vw,340px);margin:calc(clamp(270px,80vw,340px)*-.44) calc(var(--pad)*-1) 0;z-index:-1;overflow:visible;clip-path:inset(-400px 0 0 0)}
+  .sunwrap{--d:min(104vw,440px);right:-34vw;bottom:auto;top:2%}
+  .stars{height:100%}
+  .sky{height:clamp(84px,24vw,110px)}
+  .copy{transform:none;opacity:1}
+  .lede{margin-top:14px}
+  .scrollcue{display:none}
+  section{padding-top:84px}
+  .sh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 16px;margin-bottom:32px}
+  .sh>div{width:100%;margin-top:20px}
+  .num{font-size:5rem}
+  .rule{height:60px}
+  .platforms{grid-template-columns:1fr}
+  .platforms a:nth-child(n){padding:16px 0;border-right:0;min-height:76px}
+  .platforms a:nth-child(n)::after{left:0;right:0}
+  .pn{font-size:2.1rem}
+  .pdot{font-size:2.1rem}
+  .albums{margin-bottom:64px}
+  .albums .cap .yr{font-size:2.6rem}
+  .albums .cap h3{font-size:1.2rem}
+  .albums .cap .m,.cap .m{font-size:.84rem}
+  .singles{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .singles>:nth-child(n){margin-top:0}
+  .singles>:nth-child(even){margin-top:36px}
+  .cap h3{font-size:1.05rem}
+  .cap{margin-top:12px}
+  .span{padding:14px}
+  .span::before{left:14px;top:14px;bottom:14px}
+  .span>*{padding-left:14px}
+  .span b,.span i{font-size:2.15rem}
+  .span small{font-size:.78rem;margin-top:8px;line-height:1.3}
+  .span .mini-sun{width:40%}
+  .reel figcaption{margin-top:12px}
+  .reel h3,.reel:first-child h3{font-size:1.5rem}
+  .reel:first-child h3{font-size:1.9rem}
+  .day{border-radius:28px;margin:0 -8px}
+  .daysun{width:150px;right:-50px;top:-50px}
+  .kids{gap:22px}
+  .kid{flex-direction:row;align-items:center;gap:14px;padding:10px;border-radius:18px}
+  .kid>a{flex-direction:row;align-items:center;gap:14px;flex:1}
+  .kid .pic,.kid .stage{width:112px;flex:none;border-radius:12px}
+  .kid .pic .play{width:40px;left:8px;bottom:8px}
+  .kid .txt{padding:4px 4px 4px 0;flex:1;min-width:0}
+  .kid h3{font-size:1.2rem}
+  .js .sunplay{width:78%}
+  .ring{inset:-5px}
+  .disc svg{display:none}
+  .label{width:40%}
+  .kid[data-player]{flex-wrap:wrap}
+  .kid[data-player] .txt{flex:1}
+  .company{padding:20px 0}
+  .track{width:auto!important;animation:none!important;flex-wrap:wrap}
+  .track ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:0 var(--pad);row-gap:4px}
+  .track ul[aria-hidden]{display:none}
+  .track li{font-size:2rem}
+  .track li:last-child::after{display:none}
+  footer{margin-top:96px;padding-bottom:220px}
+  .dusk{width:110vw;right:-40vw;bottom:-60vw}
+  .sign{font-size:2.7rem}
+  .social{gap:10px}
+  .social a{padding:0 18px}
+}
+
+html:not(.js) .track{width:auto;flex-wrap:wrap}
+html:not(.js) .track ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:0 var(--pad)}
+html:not(.js) .track ul[aria-hidden]{display:none}
+html:not(.js) .track li{font-size:clamp(2.2rem,6vw,5rem)}
+
+@media (max-width:599px){
+  html:not(.js) .kid[data-player]{flex-direction:column;align-items:stretch}
+  html:not(.js) .kid[data-player] .stage{width:100%;aspect-ratio:3/1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+  .js .sh .rule{transform:none}
+  .track{width:auto;flex-wrap:wrap}
+  .track ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:0 var(--pad)}
+  .track ul[aria-hidden]{display:none}
+  .track li{font-size:clamp(2.2rem,6vw,5rem)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></symbol>
+  <symbol id="pl" viewBox="0 0 16 16"><path d="M3 1.8v12.4a.8.8 0 0 0 1.2.7l10.3-6.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8Z"/></symbol>
+  <symbol id="pz" viewBox="0 0 16 16"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></symbol>
+  <symbol id="bk" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice"><path style="fill:var(--sf)" d="M-10 200V111h50V200zM-12 111h54v4h-54zM40 200V62h34V200zM38 62h38v4h-38zM70 200V66h33V200zM68 66h37v4h-37zM103 200V77h57V200zM101 77h61v4h-61zM160 200V76h65V200zM158 76h69v4h-69zM221 200V102h37V200zM254 200V123h90V200zM252 123h94v4h-94zM341 200V102h33V200zM339 102h37v4h-37zM368 200V93h38V200zM366 93h42v4h-42zM402 200V91h37V200zM400 91h41v4h-41zM434 200V117h41V200zM432 117h45v4h-45zM470 200V83h42V200zM468 83h46v4h-46zM507 200V123h34V200zM538 200V62h73V200zM536 62h77v4h-77zM609 200V72h59V200zM607 72h63v4h-63zM667 200V107h80V200zM746 200V92h35V200zM744 92h39v4h-39zM779 200V73h76V200zM777 73h80v4h-80zM855 200V65h37V200zM853 65h41v4h-41zM886 200V111h51V200zM934 200V121h32V200zM962 200V90h80V200zM960 90h84v4h-84zM1040 200V67h68V200zM1038 67h72v4h-72zM1105 200V119h34V200zM1136 200V122h74V200zM1134 122h78v4h-78zM1205 200V73h49V200zM1203 73h53v4h-53zM1251 200V86h86V200zM1249 86h90v4h-90zM1334 200V109h52V200zM1383 200V103h33V200zM1415 200V99h77V200zM1413 99h81v4h-81zM1486 200V120h61V200zM1484 120h65v4h-65zM1544 200V95h65V200zM1603 200V60h57V200zM1601 60h61v4h-61zM1080 200V40h40V200z M1084 40V24h32V40z M1088 24a12 12 0 0 1 24 0z M1099 12v-10h2v10zM150 200V30h8V200zM186 200V30h8V200zM146 30h52v6h-52zM146 70h52v5h-52zM158 36q14 26 28 0v4q-14 24 -28 0zM0 120Q80 60 154 34l1 2Q82 62 0 124zM194 34Q330 90 470 150l-1 2Q330 92 194 36z"/><path style="fill:var(--sn)" d="M-10 200V125h76V200zM-12 125h80v4h-80zM64 200V132h123V200zM187 200V162h123V200zM307 200V127h79V200zM305 127h83v4h-83zM381 200V128h106V200zM484 200V122h96V200zM579 200V153h127V200zM702 200V115h95V200zM700 115h99v4h-99zM791 200V152h54V200zM841 200V143h51V200zM886 200V132h80V200zM884 132h84v4h-84zM963 200V137h100V200zM1059 200V154h102V200zM1161 200V154h50V200zM1159 154h54v4h-54zM1209 200V113h101V200zM1308 200V130h99V200zM1403 200V128h90V200zM1401 128h94v4h-94zM1489 200V105h75V200zM1487 105h79v4h-79zM1564 200V124h81V200zM117 132v-12h2v12zM131 132v-12h2v12zM114 120v-22h22v22zM112 98l13 -10l13 10zM433 128v-12h2v12zM447 128v-12h2v12zM430 116v-22h22v22zM428 94l13 -10l13 10zM749 115v-12h2v12zM763 115v-12h2v12zM746 103v-22h22v22zM744 81l13 -10l13 10zM926 132v-12h2v12zM940 132v-12h2v12zM923 120v-22h22v22zM921 98l13 -10l13 10zM1433 128v-12h2v12zM1447 128v-12h2v12zM1430 116v-22h22v22zM1428 94l13 -10l13 10z"/><path style="fill:#e8b86b;opacity:var(--wo)" d="M22 160h5v7h-5zM131 154h5v7h-5zM171 171h5v7h-5zM257 187h5v7h-5zM313 136h5v7h-5zM461 164h5v7h-5zM395 146h5v7h-5zM519 133h5v7h-5zM679 186h5v7h-5zM637 181h5v7h-5zM641 163h5v7h-5zM777 155h5v7h-5zM722 147h5v7h-5zM852 159h5v7h-5zM989 167h5v7h-5zM1020 177h5v7h-5zM988 157h5v7h-5zM1182 165h5v7h-5zM1179 169h5v7h-5zM1171 166h5v7h-5zM1286 146h5v7h-5zM1240 143h5v7h-5zM1233 156h5v7h-5zM1351 162h5v7h-5zM1371 171h5v7h-5zM1363 159h5v7h-5zM1458 154h5v7h-5zM1412 142h5v7h-5zM1429 168h5v7h-5zM1578 166h5v7h-5zM1598 153h5v7h-5zM1584 144h5v7h-5z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to the music</a>
+
+<header class="hero" id="top">
+  <div class="wrap topbar">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Jonny October</a>
+    <span class="clock" data-clock><span class="l">Brooklyn, NY</span><span class="s">Brooklyn</span></span>
+    <nav class="billing" aria-label="Sections">
+      <a href="#listen">Listen</a>
+      <a href="#releases">Discography</a>
+      <a href="#videos">Videos</a>
+      <a href="#kids">For the kids</a>
+      <a href="#vault">Vault</a>
+      <a href="#company">Company</a>
+    </nav>
+  </div>
+  <div class="wrap hero-main">
+    <div class="copy">
+      <p class="kicker"><b>Brooklyn</b> · Hip-hop</p>
+      <h1><span class="j">Jonny</span><span class="o">October</span></h1>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg class="stars" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMin slice"><circle cx="1275" cy="140" r="1.2" opacity="0.35"/><circle cx="953" cy="407" r="1" opacity="0.35"/><circle cx="321" cy="67" r="1.2" opacity="0.9"/><circle cx="504" cy="204" r="0.8" opacity="0.5"/><circle cx="26" cy="384" r="1" opacity="0.9"/><circle cx="572" cy="103" r="1.6" opacity="0.5"/><circle cx="1560" cy="418" r="0.8" opacity="0.5"/><circle cx="1265" cy="326" r="1.6" opacity="0.5"/><circle cx="270" cy="10" r="0.8" opacity="0.5"/><circle cx="1584" cy="120" r="1" opacity="0.5"/><circle cx="592" cy="170" r="1" opacity="0.5"/><circle cx="372" cy="491" r="1" opacity="0.9"/><circle cx="611" cy="21" r="1.2" opacity="0.9"/><circle cx="339" cy="489" r="1" opacity="0.7"/><circle cx="133" cy="179" r="1.2" opacity="0.35"/><circle cx="1220" cy="357" r="1.2" opacity="0.35"/><circle cx="634" cy="191" r="1.2" opacity="0.9"/><circle cx="1426" cy="171" r="1" opacity="0.9"/><circle cx="967" cy="370" r="1" opacity="0.35"/><circle cx="524" cy="509" r="0.8" opacity="0.7"/><circle cx="827" cy="19" r="1.6" opacity="0.7"/><circle cx="770" cy="306" r="0.8" opacity="0.9"/><circle cx="95" cy="372" r="1" opacity="0.5"/><circle cx="243" cy="396" r="1" opacity="0.9"/><circle cx="705" cy="272" r="1.2" opacity="0.7"/><circle cx="1588" cy="246" r="0.8" opacity="0.7"/><circle cx="605" cy="28" r="1.6" opacity="0.35"/><circle cx="426" cy="184" r="1.2" opacity="0.5"/><circle cx="696" cy="151" r="0.8" opacity="0.7"/><circle cx="1404" cy="172" r="1.2" opacity="0.5"/><circle cx="160" cy="330" r="1" opacity="0.7"/><circle cx="990" cy="92" r="0.8" opacity="0.35"/><circle cx="1230" cy="283" r="1.6" opacity="0.35"/><circle cx="486" cy="389" r="1.2" opacity="0.7"/></svg>
+      <div class="glow"></div>
+      <div class="sunwrap"><div class="sun"></div></div>
+      <svg class="sky" preserveAspectRatio="xMidYMax slice"><use href="#bk"/></svg>
+    </div>
+    <div class="copy">
+      <div class="lede">
+        <p><strong>Film-meets-hip-hop out of Brooklyn.</strong> Two albums, a run of singles, and a lot of good company on the features.</p>
+        <p>The catalog’s all here. New stuff lands when it lands.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><a class="scrollcue" href="#listen">Roll the credits</a></div>
+</header>
+
+<main id="main">
+
+  <section id="listen" aria-labelledby="h-listen" data-next="Discography" data-n="02" data-to="#releases">
+    <div class="wrap">
+      <div class="sh rv"><span class="num" aria-hidden="true">01</span><span class="rule"></span><div><h2 id="h-listen">Listen</h2><p>Four ways in. Pick a room.</p></div></div>
+      <div class="platforms rv">
+        <a href="https://open.spotify.com/artist/3QXLqPqwchPlQZxBymPEU3" target="_blank" rel="noopener"><span class="pdot" aria-hidden="true"></span><span class="pn">Spotify</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><span class="pk">Stream</span></a>
+        <a href="https://music.apple.com/us/artist/jonny-october/338561833" target="_blank" rel="noopener"><span class="pdot" aria-hidden="true"></span><span class="pn">Apple Music</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><span class="pk">Stream</span></a>
+        <a href="https://jonnyoctober.bandcamp.com/" target="_blank" rel="noopener"><span class="pdot" aria-hidden="true"></span><span class="pn">Bandcamp</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><span class="pk">Buy and stream</span></a>
+        <a href="https://www.discogs.com/artist/4311743-Jonny-October" target="_blank" rel="noopener"><span class="pdot" aria-hidden="true"></span><span class="pn">Discogs</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg><span class="pk">Catalog</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="releases" aria-labelledby="h-releases" data-next="Videos" data-n="03" data-to="#videos">
+    <div class="wrap">
+      <div class="sh rv"><span class="num" aria-hidden="true">02</span><span class="rule"></span><div><h2 id="h-releases">Discography</h2><p>Two albums and a run of singles. Tap a cover to play it on Spotify.</p></div></div>
+
+      <p class="sub rv">Albums <span>2</span></p>
+      <div class="albums">
+        <a class="tile rv" style="--c:#b8452c" href="https://open.spotify.com/album/12OOsuPWZJg0QcPNAgzgvq" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/prisoners-cinema.jpg" width="640" height="640" loading="lazy" alt="Prisoner’s Cinema cover: two men sit in red cinema seats under a single beam of light."></span>
+          <div class="cap"><span class="yr">2016</span><h3>Prisoner’s Cinema</h3><span class="m">Album</span></div>
+        </a>
+        <a class="tile rv" style="--c:#c8302a" href="https://open.spotify.com/album/2nJ6yF6gn7Djls9bc8bKNi" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/the-wheelhouse.jpg" width="640" height="640" loading="lazy" alt="The Wheelhouse cover: a big red sun disc over a dark green wall."></span>
+          <div class="cap"><span class="yr">2011</span><h3>The Wheelhouse</h3><span class="m">Album</span></div>
+        </a>
+      </div>
+
+      <p class="sub rv">Singles <span>5</span></p>
+      <div class="singles">
+        <a class="tile rv" style="--c:#9b3fd0" href="https://open.spotify.com/track/7cMYMXQQnWvFbmRw2MvSFG" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/we-want-more.jpg" width="640" height="640" loading="lazy" alt="We Want More cover: neon pink playback symbols on purple, The Outsiders Vol. 1."></span>
+          <div class="cap"><h3>We Want More</h3><span class="m">2023 · Single · w/ The Outsider Collective</span></div>
+        </a>
+        <a class="tile rv" style="--c:#c2577a" href="https://open.spotify.com/album/1FBIiOQtKG8VbDZS8QV1Jy" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/damage.jpg" width="640" height="640" loading="lazy" alt="Damage cover: a ruined tower against a pink sky, one small figure at its base."></span>
+          <div class="cap"><h3>Damage</h3><span class="m">2023 · Single · feat. G.R.L.</span></div>
+        </a>
+        <a class="tile rv" style="--c:#9c8a2c" href="https://open.spotify.com/album/1ayL18QUISIFCpDrgjfvkP" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/respectfully.jpg" width="640" height="640" loading="lazy" alt="Respectfully cover: a gold smiley face with crossed-out eyes on black."></span>
+          <div class="cap"><h3>Respectfully</h3><span class="m">2022 · Single</span></div>
+        </a>
+        <a class="tile rv" style="--c:#d0506a" href="https://open.spotify.com/album/3cIv3e3rg0W5La7TK8Avbc" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/pd-anthem.jpg" width="640" height="640" loading="lazy" alt="PD Anthem cover: a colourful robot figure in front of a graffiti wall."></span>
+          <div class="cap"><h3>PD Anthem</h3><span class="m">2021 · Single</span></div>
+        </a>
+        <a class="tile rv" style="--c:#8f8a80" href="https://open.spotify.com/album/7uFeIC0Eh644VtlciSYoXO" target="_blank" rel="noopener">
+          <span class="art"><img src="../../img/covers/goongala.jpg" width="640" height="640" loading="lazy" alt="Goongala! cover: a gritty masked face in black and white."></span>
+          <div class="cap"><h3>Goongala!</h3><span class="m">2011 · Single</span></div>
+        </a>
+        <p class="span rv"><span class="mini-sun" aria-hidden="true"></span><b>2011</b><i>to 2023</i><small>Singles, newest first</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" aria-labelledby="h-videos" data-next="For the kids" data-n="04" data-to="#kids">
+    <div class="wrap">
+      <div class="sh rv"><span class="num" aria-hidden="true">03</span><span class="rule"></span><div><h2 id="h-videos">Videos</h2><p>Lights down. Sound up.</p></div></div>
+      <div class="cinema">
+        <figure class="reel rv">
+          <div class="screen"><a href="https://www.youtube.com/watch?v=avbc5pYmFis" target="_blank" rel="noopener" data-yt="avbc5pYmFis" aria-label="Play Winter of Our Discontent">
+            <img class="fullframe" src="../../img/video/winter-of-our-discontent.jpg" width="1280" height="720" loading="lazy" alt="Still from Winter of Our Discontent: Jonny October mid-verse on an autumn path.">
+            <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
+          <figcaption><h3>Winter of Our Discontent</h3><p>Crowd favorite</p></figcaption>
+        </figure>
+        <figure class="reel rv">
+          <div class="screen"><a href="https://www.youtube.com/watch?v=WRfJ3DWle8M" target="_blank" rel="noopener" data-yt="WRfJ3DWle8M" aria-label="Play Off the Grid">
+            <img src="../../img/video/off-the-grid.jpg" width="1280" height="720" loading="lazy" alt="Still from Off the Grid: a man in a knit cap aims a rifle in a snowy wood.">
+            <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
+          <figcaption><h3>Off the Grid</h3><p>Cinematic</p></figcaption>
+        </figure>
+        <figure class="reel rv">
+          <div class="screen"><a href="https://www.youtube.com/watch?v=622mFNBk2BE" target="_blank" rel="noopener" data-yt="622mFNBk2BE" aria-label="Play In the Tall Grass">
+            <img src="../../img/video/in-the-tall-grass.jpg" width="1280" height="720" loading="lazy" alt="Still from In the Tall Grass: figures in white space suits in a forest.">
+            <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
+          <figcaption><h3>In the Tall Grass</h3><p>Cinematic · Sci-fi</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="kids" aria-labelledby="h-kids" data-next="Bandcamp vault" data-n="05" data-to="#vault">
+    <div class="wrap">
+      <div class="day">
+        <div class="daysun" aria-hidden="true"><i></i></div>
+        <div class="sh rv"><span class="num" aria-hidden="true">04</span><span class="rule"></span><div><h2 id="h-kids">For the kids</h2><p>Daytime songs for small listeners. Grown-ups welcome.</p></div></div>
+        <div class="kids">
+          <article class="kid rv">
+            <div class="pic"><a href="https://www.youtube.com/watch?v=E6CUqPtBnRU" target="_blank" rel="noopener" data-yt="E6CUqPtBnRU" aria-label="Play The Ballad of Lil’ Sophie">
+              <img src="../../img/video/lil-sophie.jpg" width="480" height="360" loading="lazy" alt="Illustration of Lil’ Sophie, a one-eyed creature with flame horns, next to the words Do Good Alpha.">
+              <span class="play" aria-hidden="true"><svg><use href="#pl"/></svg></span></a></div>
+            <div class="txt"><span class="tag">Music video</span><h3>The Ballad of Lil’ Sophie</h3><p>Watch on YouTube</p></div>
+          </article>
+          <article class="kid rv" data-player>
+            <div class="stage">
+              <audio controls preload="none" src="../../audio/happy-homie.mp3"></audio>
+              <button class="sunplay" type="button" aria-label="Play Happy Homie" aria-pressed="false">
+                <span class="ring" aria-hidden="true"></span>
+                <span class="disc" aria-hidden="true"><svg viewBox="0 0 200 200"><path id="lp" d="M100 100m-83 0a83 83 0 1 1 166 0a83 83 0 1 1-166 0" fill="none"/><text><textPath href="#lp" textLength="515">Jonny October · Happy Homie · web exclusive · for the kids ·</textPath></text></svg></span>
+                <span class="label" aria-hidden="true"><svg class="pl"><use href="#pl"/></svg><svg class="pz"><use href="#pz"/></svg></span>
+              </button>
+            </div>
+            <div class="txt"><span class="tag">Web exclusive</span><h3>Happy Homie</h3><p>Press play.</p>
+              <div class="seekrow"><input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in Happy Homie" aria-valuetext="0:00"><span class="time" aria-hidden="true">0:00 / 1:56</span></div>
+            </div>
+          </article>
+          <article class="kid rv">
+            <a href="https://open.spotify.com/track/6TTrzLQKcx7ZTJv1k5JTGU" target="_blank" rel="noopener">
+              <span class="pic"><img src="../../img/covers/the-wheelhouse.jpg" width="640" height="640" loading="lazy" alt="The Wheelhouse cover, where Not in Nottingham lives: a red sun disc on dark green."></span>
+              <div class="txt"><span class="tag">Most played</span><h3>Not in Nottingham</h3><p class="go">Listen on Spotify <svg class="ar" aria-hidden="true"><use href="#ar"/></svg></p></div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vault" aria-labelledby="h-vault" data-next="Good company" data-n="06" data-to="#company">
+    <div class="wrap">
+      <div class="sh rv"><span class="num" aria-hidden="true">05</span><span class="rule"></span><div><h2 id="h-vault">Bandcamp vault</h2><p>Deeper cuts from the Bandcamp shelf.</p></div></div>
+      <div class="vgrid">
+        <ul class="vault rv" data-vault>
+          <li><a class="is-on" href="https://jonnyoctober.bandcamp.com/track/allison-and-it-lives" target="_blank" rel="noopener"><span class="yr">2014</span><img class="th" src="../../img/covers/allison.jpg" width="700" height="700" loading="lazy" alt=""><h3>Allison, And It Lives!</h3><span class="m"><span class="yrm">2014 · </span>Single</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/ill-come-when-you-call" target="_blank" rel="noopener"><span class="yr">2014</span><img class="th" src="../../img/covers/ill-come.jpg" width="700" height="700" loading="lazy" alt=""><h3>I’ll Come When You Call</h3><span class="m"><span class="yrm">2014 · </span>Single</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/album/loosies-ep" target="_blank" rel="noopener"><span class="yr">2012</span><img class="th" src="../../img/covers/loosies.jpg" width="700" height="700" loading="lazy" alt=""><h3>Loosies EP</h3><span class="m"><span class="yrm">2012 · </span>EP · 6 tracks</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/occupy-brooklyn-freestyle-memo-for-occupy-wall-street" target="_blank" rel="noopener"><span class="yr">2011</span><img class="th" src="../../img/covers/occupy-brooklyn.jpg" width="700" height="700" loading="lazy" alt=""><h3>Occupy Brooklyn</h3><span class="m"><span class="yrm">2011 · </span>Freestyle · prod. Quantic</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/fast-lane-remix-j-j-brown-and-jonny-october" target="_blank" rel="noopener"><span class="yr">2010</span><img class="th" src="../../img/covers/fast-lane.jpg" width="700" height="700" loading="lazy" alt=""><h3>Fast Lane (Remix)</h3><span class="m"><span class="yrm">2010 · </span>Remix · w/ J.J. Brown</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+          <li><a href="https://jonnyoctober.bandcamp.com/track/arcade-daze" target="_blank" rel="noopener"><span class="yr">2009</span><img class="th" src="../../img/covers/arcade-daze.jpg" width="700" height="700" loading="lazy" alt=""><h3>Arcade Daze</h3><span class="m"><span class="yrm">2009 · </span>Freestyle · prod. Bobby Heist</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+        </ul>
+        <figure class="nowshow rv" aria-hidden="true">
+          <div class="sc">
+            <img class="on" src="../../img/covers/allison.jpg" width="700" height="700" loading="lazy" alt="">
+            <img src="../../img/covers/ill-come.jpg" width="700" height="700" loading="lazy" alt="">
+            <img src="../../img/covers/loosies.jpg" width="700" height="700" loading="lazy" alt="">
+            <img src="../../img/covers/occupy-brooklyn.jpg" width="700" height="700" loading="lazy" alt="">
+            <img src="../../img/covers/fast-lane.jpg" width="700" height="700" loading="lazy" alt="">
+            <img src="../../img/covers/arcade-daze.jpg" width="700" height="700" loading="lazy" alt="">
+          </div>
+          <p><span>Now showing</span><b data-cap>Allison, And It Lives!</b></p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" aria-labelledby="h-company" data-next="the top" data-n="" data-to="#top">
+    <div class="wrap">
+      <div class="sh rv"><span class="num" aria-hidden="true">06</span><span class="rule"></span><div><h2 id="h-company">Good company</h2></div></div>
+    </div>
+    <div class="company" data-marquee aria-hidden="true">
+      <div class="track">
+        <ul><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li></ul>
+        <ul aria-hidden="true"><li>Masta Ace</li><li>Open Mike Eagle</li><li>Homeboy Sandman</li><li>Grieves</li></ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="note rv">Tracks and features alongside <b>Masta Ace</b>, <b>Open Mike Eagle</b>, <b>Homeboy Sandman</b>, and <b>Grieves</b>, among others.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="end" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="dusk"></div>
+    <svg class="sky" preserveAspectRatio="xMidYMax slice"><use href="#bk"/></svg>
+  </div>
+  <div class="wrap">
+    <p class="sign rv">No schedule.<span>More when the urge hits.</span></p>
+    <ul class="social rv" aria-label="Social">
+      <li><a href="https://x.com/JonnyOctober" target="_blank" rel="noopener">X / Twitter<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li><a href="https://www.instagram.com/jonnyoctober/" target="_blank" rel="noopener">Instagram<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li><a href="https://www.facebook.com/JonnyOctober/" target="_blank" rel="noopener">Facebook<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+      <li><a href="https://www.shazam.com/artist/jonny-october/338561833" target="_blank" rel="noopener">Shazam<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a></li>
+    </ul>
+    <div class="colo"><span>Jonny October <i>·</i> Brooklyn, NY</span><a href="#top">Back to the top</a></div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="next" href="#listen" data-nextup><i aria-hidden="true"></i><span>Next up</span><b>01 Listen</b></a>
+  <div class="mp" role="group" aria-label="Happy Homie player">
+    <button class="mini" type="button" aria-label="Play Happy Homie" aria-pressed="false"><span class="md" aria-hidden="true"></span><svg class="pl" aria-hidden="true"><use href="#pl"/></svg><svg class="pz" aria-hidden="true"><use href="#pz"/></svg></button>
+    <b>Happy Homie</b><span class="time" aria-hidden="true">0:00</span>
+  </div>
+</div>
+
+<script>
+(function(){
+var d=document,w=window,R=w.matchMedia('(prefers-reduced-motion: reduce)').matches,IO='IntersectionObserver' in w;
+function q(s,c){return (c||d).querySelector(s)}
+function qa(s,c){return (c||d).querySelectorAll(s)}
+function watch(el,fn,o){if(IO&&el)new IntersectionObserver(function(es){fn(es[0].isIntersecting)},o).observe(el)}
+
+/* reveal on scroll; anything already on screen shows at once */
+var rv=qa('.rv');
+if(IO&&!R){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  var H=w.innerHeight;rv.forEach(function(el){if(el.getBoundingClientRect().top<H)el.classList.add('in','now');else io.observe(el)});
+}else rv.forEach(function(el){el.classList.add('in')});
+
+/* Brooklyn clock */
+var ck=q('[data-clock]');
+function f(o){return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:'America/New_York',hour:'numeric',minute:'2-digit'},o)).format(new Date()).replace(',','')}
+function tick(){try{q('.l',ck).textContent='Brooklyn · '+f({weekday:'long'});q('.s',ck).textContent=f({weekday:'short'})}catch(e){}}
+tick();setInterval(function(){if(!d.hidden)tick()},20000);
+
+/* the sun sets over Brooklyn as the hero scrolls away */
+var hero=q('.hero'),heroOn=true,raf=0,hh=hero.offsetHeight;
+w.addEventListener('resize',function(){hh=hero.offsetHeight});
+watch(hero,function(v){heroOn=v;dockUpdate()});
+if(!R)w.addEventListener('scroll',function(){
+  if(!heroOn||raf)return;
+  raf=requestAnimationFrame(function(){raf=0;var p=Math.min(1,Math.max(0,w.scrollY/hh));hero.style.setProperty('--p',p.toFixed(3))});
+},{passive:true});
+
+/* marquee pauses offscreen */
+var mq=q('[data-marquee]');watch(mq,function(v){mq.classList.toggle('off',!v)});
+var ds=q('.daysun i');watch(ds,function(v){ds.style.animationPlayState=v?'':'paused'});
+
+/* vault: now showing */
+var vl=q('[data-vault]');
+if(vl){var rows=qa('a',vl),imgs=qa('.nowshow img'),cap=q('[data-cap]');
+  rows.forEach(function(a,i){function on(){rows.forEach(function(r,j){r.classList.toggle('is-on',i==j);imgs[j].classList.toggle('on',i==j)});cap.textContent=q('h3',a).textContent}
+    a.addEventListener('mouseenter',on);a.addEventListener('focus',on)})}
+
+/* Happy Homie: one audio, two buttons */
+var p=q('[data-player]'),au=q('audio',p),bs=qa('.sunplay,.mini'),sk=q('.seek',p),tms=[q('.time',p),q('.mp .time')],st=q('.stage',p),disc=q('.disc',p),mp=q('.mp'),nx=q('[data-nextup]'),started=false,pOn=true;
+au.controls=false;
+function mm(s){s=Math.max(0,s|0);return (s/60|0)+':'+('0'+s%60).slice(-2)}
+function up(){var du=au.duration||116,c=au.currentTime,r=c/du;
+  st.style.setProperty('--p',r);sk.style.setProperty('--p',r);
+  if(!sk.matches(':active'))sk.value=r*100;
+  tms[0].textContent=mm(c)+' / '+mm(du);tms[1].textContent=mm(c);sk.setAttribute('aria-valuetext',mm(c)+' of '+mm(du))}
+function toggle(){if(au.paused){var x=au.play();if(x&&x.catch)x.catch(function(){})}else au.pause()}
+bs.forEach(function(b){b.addEventListener('click',toggle)});
+function state(on){bs.forEach(function(b){b.setAttribute('aria-pressed',on)});mp.classList.toggle('spin',on);if(on){started=true;spin()}dockUpdate()}
+au.addEventListener('play',function(){state(true)});
+au.addEventListener('pause',function(){state(false)});
+au.addEventListener('timeupdate',up);au.addEventListener('loadedmetadata',up);
+au.addEventListener('ended',function(){au.currentTime=0;started=false;up();dockUpdate()});
+sk.addEventListener('input',function(){if(!au.duration){au.preload='auto';au.load()}else{au.currentTime=sk.value/100*au.duration;up()}});
+watch(p,function(v){pOn=v;dockUpdate();if(v)spin()});
+
+/* the record spins up and slows down with a little weight */
+var ang=0,vel=0,last=0,spinning=false;
+function spin(){if(R||spinning)return;spinning=true;last=0;requestAnimationFrame(fr)}
+function fr(t){var dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+  var tgt=au.paused?0:200;vel+=(tgt-vel)*Math.min(1,dt*(au.paused?1.6:2.4));ang=(ang+vel*dt)%360;
+  disc.style.transform='rotate('+ang.toFixed(2)+'deg)';
+  if((au.paused&&vel<.5)||!pOn||d.hidden){spinning=false;return}
+  requestAnimationFrame(fr)}
+d.addEventListener('visibilitychange',function(){if(!d.hidden&&!au.paused&&pOn)spin()});
+
+/* the dock: next up on wide screens, the mini player while the record plays out of view */
+var cur=null;
+function dockUpdate(){var m=started&&!pOn;mp.classList.toggle('show',m);nx.classList.toggle('show',!m&&!heroOn&&!!cur)}
+var secs=qa('section[data-next]');
+if(IO){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target});
+  if(cur){nx.href=cur.dataset.to;q('span',nx).textContent=cur.dataset.n?'Next up':'Back to';q('b',nx).textContent=(cur.dataset.n?cur.dataset.n+' ':'')+cur.dataset.next}dockUpdate()},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){so.observe(s)})}
+
+/* YouTube facades: load the player only after a click */
+qa('[data-yt]').forEach(function(a){
+  a.addEventListener('click',function(ev){
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)return;
+    ev.preventDefault();au.pause();
+    var fi=d.createElement('iframe'),box=a.parentNode;
+    fi.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';
+    fi.title=a.getAttribute('aria-label').replace('Play ','');
+    fi.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fi.allowFullscreen=true;
+    box.classList.add('on');box.replaceChild(fi,a);fi.focus();
+  });
+});
+})();
+</script>
+</body>
+</html>

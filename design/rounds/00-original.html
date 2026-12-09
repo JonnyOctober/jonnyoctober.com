@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonny October</title>
+<meta name="description" content="Jonny October — Brooklyn hip-hop. Catalog and links.">
+<meta property="og:title" content="Jonny October">
+<meta property="og:description" content="Brooklyn hip-hop.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --ink: #e8e4dc;
+    --dim: #6b6862;
+    --accent: #c9472f;
+    --line: rgba(232,228,220,0.08);
+    --panel: rgba(255,255,255,0.015);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* grain overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* atmospheric glow */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120vw;
+    height: 80vh;
+    background: radial-gradient(ellipse at center, rgba(201,71,47,0.10) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---- HERO ---- */
+  header {
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 0 60px;
+  }
+
+  .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: rise 0.9s 0.1s forwards cubic-bezier(0.16,1,0.3,1);
+  }
+
+  h1 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(4rem, 18vw, 11rem);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  h1 .l1 { display: block; opacity: 0; animation: rise 1s 0.2s forwards cubic-bezier(0.16,1,0.3,1); }
+  h1 .l2 {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+    text-stroke: 1.5px var(--accent);
+    opacity: 0;
+    animation: rise 1s 0.35s forwards cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+    color: var(--ink);
+    max-width: 46ch;
+    opacity: 0;
+    animation: rise 1s 0.55s forwards cubic-bezier(0.16,1,0.3,1);
+  }
+  .tagline .sub {
+    color: var(--dim);
+    display: block;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SECTION SHARED ---- */
+  section { padding: 64px 0; }
+  .sec-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .sec-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---- LISTEN (platform links) ---- */
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .platform {
+    background: var(--bg);
+    padding: 22px 24px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    transition: background 0.35s ease, color 0.35s ease;
+    position: relative;
+  }
+  .platform:hover { background: var(--accent); color: #0a0a0c; }
+  .platform .name {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .platform .arrow {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+  .platform:hover .arrow { transform: translate(3px,-3px); opacity: 1; }
+
+  /* ---- DISCOGRAPHY ---- */
+  .releases { border-top: 1px solid var(--line); }
+  .release {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: baseline;
+    gap: 20px;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding-left 0.3s ease, background 0.3s ease;
+  }
+  .release:hover { padding-left: 16px; background: var(--panel); }
+  .release .year {
+    font-size: 0.78rem;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .release .title {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  .release .meta {
+    font-size: 0.72rem;
+    color: var(--dim);
+    text-align: right;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .release:hover .title { color: var(--accent); }
+
+  /* ---- VIDEOS ---- */
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .video {
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .video:hover { transform: translateY(-3px); }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+    background-color: #1a1a1c;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.35s ease;
+  }
+  .video:hover .thumb { border-color: var(--accent); }
+  .thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,10,12,0.5) 100%);
+    pointer-events: none;
+  }
+  .thumb::before {
+    content: "\25B6";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(10,10,12,0.7);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding-left: 3px;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease, background 0.35s ease;
+    z-index: 1;
+  }
+  .video:hover .thumb::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    background: var(--accent);
+    color: #0a0a0c;
+  }
+  .video-title {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-top: 14px;
+    line-height: 1.15;
+    transition: color 0.3s ease;
+  }
+  .video:hover .video-title { color: var(--accent); }
+  .video-desc {
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ---- KID TRACKS ---- */
+  .kid-tracks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .kid-track {
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  a.kid-track:hover { transform: translateY(-3px); }
+  .kid-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+    background-color: #1a1a1c;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  a.kid-track:hover .kid-thumb { border-color: var(--accent); }
+  .kid-thumb-placeholder {
+    background: linear-gradient(135deg, #15151c 0%, #1f1f28 100%);
+  }
+  .kid-thumb-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 14px, rgba(232,228,220,0.06) 14px 15px);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+  .kid-tag {
+    position: relative;
+    z-index: 1;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 7px 14px;
+    background: rgba(10,10,12,0.6);
+    backdrop-filter: blur(2px);
+  }
+  .kid-title {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin-top: 14px;
+    line-height: 1.15;
+    transition: color 0.3s ease;
+  }
+  a.kid-track:hover .kid-title { color: var(--accent); }
+  .kid-desc {
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .kid-audio {
+    width: 100%;
+    margin-top: 10px;
+    height: 36px;
+  }
+
+  /* ---- COLLAB note ---- */
+  .note {
+    font-size: 0.85rem;
+    color: var(--dim);
+    line-height: 1.8;
+    max-width: 56ch;
+  }
+  .note b { color: var(--ink); font-weight: 500; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 80px 0 60px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+  .social a {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+    position: relative;
+  }
+  .social a:hover { color: var(--accent); }
+  .colophon {
+    font-size: 0.72rem;
+    color: var(--dim);
+    letter-spacing: 0.04em;
+    line-height: 1.9;
+  }
+  .colophon .dot { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .platforms { grid-template-columns: 1fr; }
+    .release { grid-template-columns: 48px 1fr; }
+    .release .meta { display: none; }
+    .videos { grid-template-columns: 1fr; gap: 28px; }
+    .kid-tracks { grid-template-columns: 1fr; }
+    header { min-height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Brooklyn &middot; Hip-Hop</div>
+    <h1>
+      <span class="l1">Jonny</span>
+      <span class="l2">October</span>
+    </h1>
+    <p class="tagline">
+      Film-meets-hip-hop out of Brooklyn. Two albums, a run of singles, and a lot of good company on the features.
+      <span class="sub">The catalog's all here. New stuff lands when it lands.</span>
+    </p>
+  </header>
+
+  <section id="listen">
+    <div class="sec-label">Listen</div>
+    <div class="platforms">
+      <a class="platform" href="https://open.spotify.com/artist/3QXLqPqwchPlQZxBymPEU3" target="_blank" rel="noopener">
+        <span class="name">Spotify</span><span class="arrow">&#8599;</span>
+      </a>
+      <a class="platform" href="https://music.apple.com/us/artist/jonny-october/338561833" target="_blank" rel="noopener">
+        <span class="name">Apple Music</span><span class="arrow">&#8599;</span>
+      </a>
+      <a class="platform" href="https://jonnyoctober.bandcamp.com/" target="_blank" rel="noopener">
+        <span class="name">Bandcamp</span><span class="arrow">&#8599;</span>
+      </a>
+      <a class="platform" href="https://www.discogs.com/artist/4311743-Jonny-October" target="_blank" rel="noopener">
+        <span class="name">Discogs</span><span class="arrow">&#8599;</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="releases">
+    <div class="sec-label">Discography</div>
+    <div class="releases">
+      <a class="release" href="https://open.spotify.com/track/7cMYMXQQnWvFbmRw2MvSFG" target="_blank" rel="noopener">
+        <span class="year">2023</span>
+        <span class="title">We Want More</span>
+        <span class="meta">single &middot; w/ The Outsider Collective</span>
+      </a>
+      <a class="release" href="https://open.spotify.com/album/1FBIiOQtKG8VbDZS8QV1Jy" target="_blank" rel="noopener">
+        <span class="year">2023</span>
+        <span class="title">Damage</span>
+        <span class="meta">single &middot; feat. G.R.L.</span>
+      </a>
+      <a class="release" href="https://open.spotify.com/album/1ayL18QUISIFCpDrgjfvkP" target="_blank" rel="noopener">
+        <span class="year">2022</span>
+        <span class="title">Respectfully</span>
+        <span class="meta">single</span>
+      </a>
+      <a class="release" href="https://open.spotify.com/album/3cIv3e3rg0W5La7TK8Avbc" target="_blank" rel="noopener">
+        <span class="year">2021</span>
+        <span class="title">PD Anthem</span>
+        <span class="meta">single</span>
+      </a>
+      <a class="release" href="https://open.spotify.com/album/12OOsuPWZJg0QcPNAgzgvq" target="_blank" rel="noopener">
+        <span class="year">2016</span>
+        <span class="title">Prisoner's Cinema</span>
+        <span class="meta">album</span>
+      </a>
+      <a class="release" href="https://open.spotify.com/album/2nJ6yF6gn7Djls9bc8bKNi" target="_blank" rel="noopener">
+        <span class="year">2011</span>
+        <span class="title">The Wheelhouse</span>
+        <span class="meta">album</span>
+      </a>
+      <a class="release" href="https://open.spotify.com/album/7uFeIC0Eh644VtlciSYoXO" target="_blank" rel="noopener">
+        <span class="year">2011</span>
+        <span class="title">Goongala!</span>
+        <span class="meta">single</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="sec-label">Videos</div>
+    <div class="videos">
+      <a class="video" href="https://www.youtube.com/watch?v=avbc5pYmFis" target="_blank" rel="noopener">
+        <div class="thumb" style="background-image: url('https://img.youtube.com/vi/avbc5pYmFis/maxresdefault.jpg');"></div>
+        <div class="video-title">Winter of Our Discontent</div>
+        <div class="video-desc">Crowd Favorite</div>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=WRfJ3DWle8M" target="_blank" rel="noopener">
+        <div class="thumb" style="background-image: url('https://img.youtube.com/vi/WRfJ3DWle8M/maxresdefault.jpg');"></div>
+        <div class="video-title">Off the Grid</div>
+        <div class="video-desc">Cinematic</div>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=622mFNBk2BE" target="_blank" rel="noopener">
+        <div class="thumb" style="background-image: url('https://img.youtube.com/vi/622mFNBk2BE/maxresdefault.jpg');"></div>
+        <div class="video-title">In the Tall Grass</div>
+        <div class="video-desc">Cinematic / Sci-Fi</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="kids">
+    <div class="sec-label">For the Kids</div>
+    <div class="kid-tracks">
+      <a class="kid-track" href="https://www.youtube.com/watch?v=E6CUqPtBnRU" target="_blank" rel="noopener">
+        <div class="kid-thumb kid-thumb-placeholder">
+          <span class="kid-tag">Music Video</span>
+        </div>
+        <div class="kid-title">The Ballad of Lil' Sophie</div>
+        <div class="kid-desc">Watch on YouTube</div>
+      </a>
+      <div class="kid-track">
+        <div class="kid-thumb kid-thumb-placeholder">
+          <span class="kid-tag">Web Exclusive</span>
+        </div>
+        <div class="kid-title">Happy Homie</div>
+        <div class="kid-desc">Press Play</div>
+        <audio class="kid-audio" controls preload="metadata" src="/audio/happy-homie.mp3"></audio>
+      </div>
+      <a class="kid-track" href="https://open.spotify.com/track/6TTrzLQKcx7ZTJv1k5JTGU" target="_blank" rel="noopener">
+        <div class="kid-thumb kid-thumb-placeholder">
+          <span class="kid-tag">Most Played</span>
+        </div>
+        <div class="kid-title">Not in Nottingham</div>
+        <div class="kid-desc">Listen on Spotify</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="vault">
+    <div class="sec-label">Bandcamp Vault</div>
+    <div class="releases">
+      <a class="release" href="https://jonnyoctober.bandcamp.com/track/allison-and-it-lives" target="_blank" rel="noopener">
+        <span class="year">2014</span>
+        <span class="title">Allison, And It Lives!</span>
+        <span class="meta">single</span>
+      </a>
+      <a class="release" href="https://jonnyoctober.bandcamp.com/track/ill-come-when-you-call" target="_blank" rel="noopener">
+        <span class="year">2014</span>
+        <span class="title">I'll Come When You Call</span>
+        <span class="meta">single</span>
+      </a>
+      <a class="release" href="https://jonnyoctober.bandcamp.com/album/loosies-ep" target="_blank" rel="noopener">
+        <span class="year">2012</span>
+        <span class="title">Loosies EP</span>
+        <span class="meta">EP &middot; 6 tracks</span>
+      </a>
+      <a class="release" href="https://jonnyoctober.bandcamp.com/track/occupy-brooklyn-freestyle-memo-for-occupy-wall-street" target="_blank" rel="noopener">
+        <span class="year">2011</span>
+        <span class="title">Occupy Brooklyn</span>
+        <span class="meta">freestyle &middot; prod. Quantic</span>
+      </a>
+      <a class="release" href="https://jonnyoctober.bandcamp.com/track/fast-lane-remix-j-j-brown-and-jonny-october" target="_blank" rel="noopener">
+        <span class="year">2010</span>
+        <span class="title">Fast Lane (Remix)</span>
+        <span class="meta">remix &middot; w/ J.J. Brown</span>
+      </a>
+      <a class="release" href="https://jonnyoctober.bandcamp.com/track/arcade-daze" target="_blank" rel="noopener">
+        <span class="year">2009</span>
+        <span class="title">Arcade Daze</span>
+        <span class="meta">freestyle &middot; prod. Bobby Heist</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-label">Good Company</div>
+    <p class="note">
+      Tracks and features alongside <b>Masta Ace</b>, <b>Open Mike Eagle</b>, <b>Homeboy Sandman</b>, and <b>Grieves</b>, among others.
+    </p>
+  </section>
+
+  <footer>
+    <div class="social">
+      <a href="https://x.com/JonnyOctober" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://www.instagram.com/jonnyoctober/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/JonnyOctober/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.shazam.com/artist/jonny-october/338561833" target="_blank" rel="noopener">Shazam</a>
+    </div>
+    <div class="colophon">
+      Jonny October <span class="dot">&middot;</span> Brooklyn, NY<br>
+      No schedule. More when the urge hits.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

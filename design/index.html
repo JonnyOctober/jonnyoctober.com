@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonny October site · design rounds</title>
+<style>
+  @font-face{font-family:Sora;src:url(../fonts/sora-latin-var.woff2) format('woff2');font-weight:100 800;font-display:swap}
+  :root{--bg:#11151c;--ink:#ece6d8;--dim:#8a8f98;--line:rgba(236,230,216,.10);--sun:#e3562f;--gold:#e8b86b}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;font-weight:300;line-height:1.6;padding:56px clamp(20px,5vw,72px) 96px;max-width:1240px;margin:0 auto}
+  h1{font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.02em}
+  .lede{color:var(--dim);margin:12px 0 40px;max-width:60ch}
+  a{color:var(--ink)}
+  figure{margin:0}
+  .now img{width:100%;border-radius:18px;display:block;border:1px solid var(--line)}
+  .now figcaption{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin-top:16px}
+  .now figcaption b{font-weight:600;font-size:1.2rem}
+  .pill{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--sun);color:#11151c;text-decoration:none;font-weight:600}
+  details{margin-top:64px;border-top:1px solid var(--line);padding-top:24px}
+  summary{cursor:pointer;font-weight:600;font-size:1.2rem;list-style:none}
+  summary::before{content:"+";display:inline-block;width:1.4em;color:var(--gold)}
+  details[open] summary::before{content:"\2212"}
+  .rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;margin-top:28px}
+  .rounds img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
+  .rounds figcaption{margin-top:10px;font-size:.92rem;color:var(--dim)}
+  .rounds figcaption b{color:var(--ink);font-weight:600}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+  <h1>Jonny October site</h1>
+  <p class="lede">Design rounds from the December 2026 redesign. This folder is not deployed (see .assetsignore). Open any round in a browser from this folder.</p>
+
+  <figure class="now">
+    <a href="rounds/05-final.html"><img src="shots/05-final.png" alt="Current version: Jonny October in huge type over a burnt orange sun setting behind a Brooklyn skyline"></a>
+    <figcaption><b>Current version</b><span class="lede" style="margin:0">Poster, plus the sunset skyline, the kids room and the record player from the other rounds.</span><a class="pill" href="rounds/05-final.html">Open it</a></figcaption>
+  </figure>
+
+  <details>
+    <summary>How we got here</summary>
+    <div class="rounds">
+      <figure><a href="rounds/04-night-wall.html"><img src="shots/04-night-wall.png" alt="Night wall round" loading="lazy"></a><figcaption><b>04 · Night wall.</b> The ambient wall display as a site. Live Brooklyn time, one big line per section. Judges: 35, 39.</figcaption></figure>
+      <figure><a href="rounds/03-poster.html"><img src="shots/03-poster.png" alt="Poster round" loading="lazy"></a><figcaption><b>03 · Poster.</b> Gig poster come alive. Both judges picked it as the base. Judges: 39, 40.</figcaption></figure>
+      <figure><a href="rounds/02-crate.html"><img src="shots/02-crate.png" alt="Crate round" loading="lazy"></a><figcaption><b>02 · Crate.</b> Record shop. The sun is a record, the gold line a tonearm. Judges: 36, 38.</figcaption></figure>
+      <figure><a href="rounds/01-sunset-reel.html"><img src="shots/01-sunset-reel.png" alt="Sunset reel round" loading="lazy"></a><figcaption><b>01 · Sunset reel.</b> Cinematic. The sun sets as you scroll, sections as film credits. Judges: 36, 34.</figcaption></figure>
+      <figure><a href="rounds/00-original.html"><img src="shots/00-original.png" alt="The original site" loading="lazy"></a><figcaption><b>00 · Original.</b> Anton and mono type, the site as it was before the redesign.</figcaption></figure>
+    </div>
+  </details>
+</body>
+</html>
